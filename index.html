@@ -90,6 +90,57 @@
     --own-msg-bg:#c9f0da; --mention-color:#0a6e42; --font:Tahoma,sans-serif; --radius:0px; --bw:2px; --fs:12px; --win-shadow:1px 1px 0 #000;
   }
 
+  /* ===== New in 2.1 ===== */
+  body[data-theme="win7"] {
+    --body-bg: radial-gradient(ellipse at 30% 110%, #7fd4ff 0%, #2a7fd4 35%, #0b3d7a 75%, #061f42 100%);
+    --face:#f0f4f9; --face-dark:#9bb0c8; --face-light:#ffffff; --btn-bg:linear-gradient(#f6f8fb,#dde4ee);
+    --text:#000; --muted:#5d6b7c; --titlebar-grad:linear-gradient(180deg,rgba(214,232,250,.97),rgba(160,198,236,.97) 50%,rgba(130,178,228,.97));
+    --titlebar-text:#0b2545; --accent:#3a8ee6; --input-bg:#fff; --side-bg:#f7fafd; --hover:#dcecfc; --hover-text:inherit;
+    --own-msg-bg:#e6f1fc; --mention-color:#1a5fb4; --radius:7px; --bw:1px; --fs:12px; --font:'Segoe UI',Tahoma,sans-serif;
+    --win-shadow:0 0 0 1px rgba(255,255,255,.5) inset, 0 10px 40px rgba(0,20,60,.55);
+  }
+  body[data-theme="win7"] .titlebar { text-shadow:0 0 8px #fff, 0 0 2px #fff; }
+  body[data-theme="win7"] button.primary { background:linear-gradient(#6bb6ff,#2a7ad8); border-color:#1e5fae; }
+  body[data-theme="win11"] {
+    --body-bg: linear-gradient(135deg,#b9d3f5 0%,#e2d6f7 50%,#f6d9e6 100%);
+    --face:#fbfbfd; --face-dark:#e1e3e8; --face-light:#e1e3e8; --btn-bg:#ffffff; --text:#1b1b1f; --muted:#6b6f78;
+    --titlebar-grad:#f3f3f6; --titlebar-text:#1b1b1f; --accent:#005fb8; --input-bg:#ffffff; --side-bg:#f5f6f9;
+    --hover:#eaedf3; --hover-text:inherit; --own-msg-bg:#eef4fc; --mention-color:#005fb8; --radius:8px; --bw:1px; --fs:13px;
+    --font:'Segoe UI Variable','Segoe UI',system-ui,sans-serif; --win-shadow:0 16px 48px rgba(30,40,80,.22);
+  }
+  body[data-theme="win11"] .titlebar button.tb { background:transparent; border-color:transparent; color:#1b1b1f; }
+  body[data-theme="win11"] .titlebar button.tb:hover { background:#e4e6eb; }
+  body[data-theme="aqua"] {
+    --body-bg: repeating-linear-gradient(0deg,#4f8fd3 0 2px,#5a99da 2px 4px);
+    --face:#ececec; --face-dark:#a8a8a8; --face-light:#ffffff; --btn-bg:linear-gradient(#ffffff,#dcdcdc);
+    --text:#111; --muted:#666; --titlebar-grad:repeating-linear-gradient(0deg,#e4e4e4 0 1px,#d2d2d2 1px 2px); --titlebar-text:#222;
+    --accent:#2f7ce0; --input-bg:#fff; --side-bg:#e8edf3; --hover:#d3e1f5; --hover-text:inherit; --own-msg-bg:#e3eefc;
+    --mention-color:#1d5fbf; --radius:8px; --bw:1px; --fs:12px; --font:'Lucida Grande','Helvetica Neue',Arial,sans-serif;
+    --win-shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  body[data-theme="aqua"] button.primary { background:linear-gradient(#a9d4ff,#3c8ef0 50%,#1f6fd8); border-color:#1b5bb8; border-radius:12px; text-shadow:0 1px 1px rgba(0,0,0,.3); }
+  body[data-theme="aqua"] .titlebar button.tb { color:#222; background:linear-gradient(#fff,#d8d8d8); border-color:#9a9a9a; }
+  body[data-theme="midnight"] {
+    --body-bg:#0b0c10; --face:#1e2028; --face-dark:#2c2f3a; --face-light:#2c2f3a; --btn-bg:#2a2d37; --text:#e3e5e8; --muted:#8e939e;
+    --titlebar-grad:#14151b; --titlebar-text:#e3e5e8; --accent:#5865f2; --input-bg:#262833; --side-bg:#17181e;
+    --hover:#2a2d37; --hover-text:inherit; --own-msg-bg:#252838; --mention-color:#9ca6ff; --radius:8px; --bw:1px; --fs:13px;
+    --font:'Segoe UI',system-ui,sans-serif; --win-shadow:0 20px 60px rgba(0,0,0,.7);
+  }
+  body[data-theme="matrix"] {
+    --body-bg:#000; --face:#030a03; --face-dark:#0f5f1f; --face-light:#0f5f1f; --btn-bg:#041a08; --text:#3cff6e; --muted:#1f9c44;
+    --titlebar-grad:#021204; --titlebar-text:#3cff6e; --accent:#00c040; --accent-text:#000; --input-bg:#000; --side-bg:#020802;
+    --hover:#06300f; --hover-text:#7dff9c; --own-msg-bg:#03200a; --mention-color:#b6ffc8; --radius:0px; --bw:1px; --fs:12px;
+    --font:'Consolas','Courier New',monospace; --win-shadow:0 0 22px rgba(0,255,80,.35);
+  }
+  body[data-theme="matrix"] .msg .txt a { color:#9dffb6; }
+  body[data-theme="bubblegum"] {
+    --body-bg: linear-gradient(135deg,#ffd1ec 0%,#e7d4ff 50%,#c8e7ff 100%);
+    --face:#fff; --face-dark:#f3d6ea; --face-light:#f3d6ea; --btn-bg:#fff2fa; --text:#4a2440; --muted:#a07a95;
+    --titlebar-grad:linear-gradient(90deg,#ff8ad1,#c29bff,#8fc9ff); --titlebar-text:#fff; --accent:#ff5fb3; --input-bg:#fff8fc; --side-bg:#fff6fb;
+    --hover:#ffe6f4; --hover-text:inherit; --own-msg-bg:#fff0f8; --mention-color:#d63391; --radius:18px; --bw:1px; --fs:13px;
+    --font:'Comic Sans MS','Segoe UI',sans-serif; --win-shadow:0 20px 50px rgba(200,80,160,.3);
+  }
+
   html, body { height:100%; }
   body {
     margin:0; font-family:var(--font); font-size:var(--fs); color:var(--text);
@@ -314,6 +365,35 @@
   .ticket { border-bottom:1px solid var(--face-dark); padding:8px 0; }
   .ticket button { margin-top:5px; margin-right:4px; }
   .mobileOnly { display:none !important; }
+  .connDot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#2ecc40; box-shadow:0 0 0 2px rgba(255,255,255,.5); margin-right:4px; flex-shrink:0; }
+  .connDot.off { background:#e63946; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.3; } }
+  #connBanner { display:none; background:#e63946; color:#fff; text-align:center; font-size:11px; padding:3px; font-weight:bold; }
+  .hdrBtns { display:flex; gap:4px; align-items:center; }
+  .hdrBtns button { padding:2px 7px; }
+  .fileCard { display:inline-flex; align-items:center; gap:10px; padding:8px 12px; border:1px solid var(--face-dark); border-radius:calc(var(--radius) * .6); background:var(--face); max-width:320px; }
+  .fileCard .ficon { font-size:26px; }
+  .fileCard .fname { font-weight:bold; word-break:break-all; }
+  .fileCard .fsize { font-size:10px; color:var(--muted); }
+  .pollBox { margin-top:4px; max-width:340px; display:flex; flex-direction:column; gap:4px; }
+  .pollOpt { position:relative; text-align:left; padding:6px 10px; overflow:hidden; border-radius:calc(var(--radius) * .6); background:var(--face); }
+  .pollOpt .bar { position:absolute; left:0; top:0; bottom:0; background:color-mix(in srgb, var(--accent) 25%, transparent); transition:width .3s; z-index:0; }
+  .pollOpt.mine { border-color:var(--accent); font-weight:bold; }
+  .pollOpt span { position:relative; z-index:1; }
+  .pollOpt .cnt { float:right; color:var(--muted); font-weight:normal; }
+  .pollTotal { font-size:10px; color:var(--muted); }
+  .listItem { padding:7px 8px; border-bottom:1px solid var(--face-dark); cursor:pointer; border-radius:4px; }
+  .listItem:hover { background:var(--hover); }
+  .listItem .meta { font-size:10px; color:var(--muted); }
+  .listItem mark { background:color-mix(in srgb, var(--accent) 35%, transparent); color:inherit; border-radius:2px; }
+  #devLog { margin-top:8px; background:#111; color:#7CFC9A; font-family:Consolas,monospace; font-size:11px; padding:8px; height:150px; overflow-y:auto; border-radius:6px; white-space:pre-wrap; }
+  .devGrid { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+  .devGrid button { padding:6px; text-align:left; }
+  .verRow { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; border:1px solid var(--face-dark); border-radius:calc(var(--radius) * .6); margin-top:6px; background:var(--input-bg); }
+  .verRow .vnotes { font-size:10.5px; color:var(--muted); }
+  .warnNote { font-size:10.5px; color:#b26a00; }
+  .updateBar { display:none; background:var(--accent); color:var(--accent-text,#fff); padding:4px 10px; font-size:11px; text-align:center; }
+  .updateBar button { margin-left:8px; font-size:11px; padding:1px 8px; }
   #sideScrim { display:none; }
 
   @media (max-width: 760px) {
@@ -374,14 +454,20 @@
       <div class="divider">
         <label>Style</label>
         <select id="themeSelect">
-          <optgroup label="✨ New in V2">
+          <optgroup label="✨ FruityChat">
             <option value="fruity">Fruity</option>
             <option value="fruitydark">Fruity Dark</option>
+            <option value="midnight">Midnight</option>
+            <option value="bubblegum">Bubblegum</option>
+            <option value="matrix">Matrix</option>
           </optgroup>
           <optgroup label="Classic">
             <option value="98">Windows 98</option>
             <option value="xp">Windows XP</option>
+            <option value="win7">Windows 7</option>
             <option value="win10">Windows 10</option>
+            <option value="win11">Windows 11</option>
+            <option value="aqua">Mac OS X</option>
             <option value="arcade">Arcade</option>
             <option value="vapor">Vaporwave</option>
           </optgroup>
@@ -407,7 +493,21 @@
           <option value="offline">Invisible</option>
         </select>
         <label class="checkRow"><input type="checkbox" id="soundToggle"> Play a sound when someone pings me</label>
+        <label>Desktop notifications for</label>
+        <select id="notifyModeSelect">
+          <option value="dmsPings">DMs and pings</option>
+          <option value="all">Every new message</option>
+          <option value="none">Nothing</option>
+        </select>
         <button type="button" id="notifPermBtn" style="width:100%;margin-top:8px;">🔔 Enable Desktop Notifications</button>
+      </div>
+      <div class="divider" id="desktopRow" style="display:none;">
+        <label style="margin-top:0;">🖥️ Desktop App <span class="muted" id="desktopVer" style="font-weight:normal;"></span></label>
+        <label class="checkRow"><input type="checkbox" id="startupToggle"> Start FruityChat when Windows starts</label>
+        <label class="checkRow"><input type="checkbox" id="trayToggle"> Keep running in the tray when I close the window</label>
+      </div>
+      <div class="divider">
+        <button type="button" id="devConsoleBtn" style="width:100%;">🛠️ Dev Console</button>
       </div>
       <div class="divider" id="recoverySetupRow">
         <a href="#" id="recoverLinkBtn" style="font-size:11px;color:var(--accent);">Already have an account (V1 or V2)? Recover it with your code</a>
@@ -440,9 +540,15 @@
       <select id="consentTheme" style="width:100%;">
         <option value="fruity">Fruity</option>
         <option value="fruitydark">Fruity Dark</option>
+        <option value="midnight">Midnight</option>
+        <option value="bubblegum">Bubblegum</option>
+        <option value="matrix">Matrix</option>
         <option value="98">Windows 98</option>
         <option value="xp">Windows XP</option>
+        <option value="win7">Windows 7</option>
         <option value="win10">Windows 10</option>
+        <option value="win11">Windows 11</option>
+        <option value="aqua">Mac OS X</option>
         <option value="arcade">Arcade</option>
         <option value="vapor">Vaporwave</option>
       </select>
@@ -468,6 +574,7 @@
       <span class="logo">🍓 FruityChat<small>V2</small></span>
     </div>
     <div class="btns">
+      <span class="connDot" id="connDot" title="Connected"></span>
       <span class="statsTag" id="statsDisplay">Lv.0 · 0🍹</span>
       <button class="tb hideSmall" id="downloadAppBtn" title="Download the Windows app">⬇️ Get the App</button>
       <button class="tb" id="adminGearBtn" style="display:none;" title="Admin: custom tags">⚙️</button>
@@ -478,6 +585,8 @@
       <button class="tb" id="settingsBtn" title="Settings">⚙<span class="lbl"> Settings</span></button>
     </div>
   </div>
+  <div id="connBanner">⚠️ Disconnected — trying to reconnect...</div>
+  <div class="updateBar" id="updateBar"></div>
   <div class="body">
     <div id="sideScrim"></div>
     <div id="sidebar">
@@ -498,7 +607,11 @@
       <div id="mainCenter">
         <div id="chatHeaderLabel">
           <span id="chatHeaderText">Main Chat</span>
-          <button id="editServerBtn" style="display:none;">Server Settings</button>
+          <span class="hdrBtns">
+            <button id="pinsBtn" title="Pinned messages">📌</button>
+            <button id="searchBtn" title="Search this chat">🔍</button>
+            <button id="editServerBtn" style="display:none;">Server Settings</button>
+          </span>
         </div>
         <div id="serverBannerBar" style="display:none;"><img id="serverBannerImg"></div>
         <div id="vcBar" style="display:none;">
@@ -564,7 +677,7 @@
     </div>
     <div id="buyTab" class="pad">
       <div>Your balance: <b id="balanceText">0</b> 🍹 <span class="muted" id="frugoUntil"></span></div>
-      <p class="muted" style="font-size:11px;">Frugo gets you: 🍹 next to your name, 2500-character messages, 700MB uploads, and 3 extra styles.</p>
+      <p class="muted" style="font-size:11px;">Frugo gets you: 🍹 next to your name, 2500-character messages, 50MB uploads (instead of 25MB), and 3 extra styles.</p>
       <div class="frugoItem">
         <span class="icon">🍹</span>
         <div class="label"><b>1 Day Frugo</b><br><small>50 🍹</small></div>
@@ -604,6 +717,33 @@
     <div class="sechdr">Chat</div>
     <div id="vcFsMessages"></div>
     <div id="vcFsInputRow"><input type="text" id="vcFsChatInput" placeholder="Chat..."><button id="vcFsSendBtn">Send</button></div>
+  </div>
+</div>
+
+<div id="devOverlay" class="overlay">
+  <div class="win" style="width:440px;">
+    <div class="titlebar"><span>🛠️ Dev Console</span><span class="x" id="closeDev">✕</span></div>
+    <div class="pad">
+      <div class="devGrid" id="devGrid"></div>
+      <div id="devLog"></div>
+    </div>
+  </div>
+</div>
+
+<div id="downloadOverlay" class="overlay">
+  <div class="win" style="width:400px;">
+    <div class="titlebar"><span>🍓 FruityChat for Windows</span><span class="x" id="closeDownload">✕</span></div>
+    <div class="pad" id="downloadBody"></div>
+  </div>
+</div>
+
+<div id="listOverlay" class="overlay">
+  <div class="win" style="width:420px;">
+    <div class="titlebar"><span id="listTitle">List</span><span class="x" id="closeList">✕</span></div>
+    <div class="pad">
+      <input type="text" id="listSearch" placeholder="Search..." style="width:100%;display:none;">
+      <div id="listBody" style="max-height:55vh;overflow-y:auto;margin-top:6px;"></div>
+    </div>
   </div>
 </div>
 
@@ -682,7 +822,16 @@ const ROOT = 'fcv2/';
 const OWNER_NAMES = ['Carterplays6', 'MEPHONE4S'];
 const SITE_URL = 'https://carterplaysnew.github.io/Fruitychat-V2/';
 const EXE_URL = 'https://github.com/CarterplaysNEW/Fruitychat-V2/releases/latest/download/FruityChatV2.exe';
+const exeUrlFor = tag => `https://github.com/CarterplaysNEW/Fruitychat-V2/releases/download/${tag}/FruityChatV2.exe`;
 const IS_APP = /FruityChatApp/.test(navigator.userAgent);
+const APP_VERSION = '2.1.0';           // newest desktop app
+const RELEASES = 'https://github.com/CarterplaysNEW/Fruitychat-V2/releases';
+const VERSIONS = [
+  { v: '2.1.0', tag: 'v2.1.0', date: 'Nov 30, 2026', notes: 'Working notifications, taskbar badge, start with Windows, videos & files, polls, pins, search, Dev Console, 6 new styles.' },
+  { v: '2.0.0', tag: 'V2.0.0', date: 'Nov 29, 2026', notes: 'First FruityChat V2 app.', old: true }
+];
+const USE_STORAGE = false;             // Firebase Storage needs the paid plan, so files go in the database instead
+const desk = window.fcDesktop || null; // only exists inside the 2.1+ desktop app
 
 if (typeof firebase === 'undefined') {
   document.body.innerHTML = '<div class="win" style="width:340px;"><div class="titlebar"><span>FruityChat</span></div><div class="pad">Couldn\'t load FruityChat — check your internet connection and try again.</div></div>';
@@ -742,7 +891,7 @@ function dataUrlToBlob(dataUrl) {
   return new Blob([arr], { type: mime });
 }
 async function uploadBlob(blob, path, onProgress) {
-  if (!storage) throw new Error('File storage is not set up.');
+  if (!storage || !USE_STORAGE) throw new Error('File storage is not set up.');
   const r = storage.ref(ROOT + path);
   const task = r.put(blob);
   await new Promise((resolve, reject) => {
@@ -798,6 +947,21 @@ let soundOn = localStorage.getItem('fc2_sound') !== 'off';
 $('soundToggle').checked = soundOn;
 $('soundToggle').onchange = e => { soundOn = e.target.checked; localStorage.setItem('fc2_sound', soundOn ? 'on' : 'off'); if (soundOn) pingSound(); };
 
+let notifyMode = localStorage.getItem('fc2_notify') || 'dmsPings';
+$('notifyModeSelect').value = notifyMode;
+$('notifyModeSelect').onchange = e => { notifyMode = e.target.value; localStorage.setItem('fc2_notify', notifyMode); };
+const appInBackground = () => document.hidden || !document.hasFocus();
+function desktopNotify(title, body, convId) {
+  if (desk) { desk.notify(title, body, convId || ''); desk.flash(); return 'desktop app'; }
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try {
+      const n = new Notification(title, { body, tag: convId || undefined, icon: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🍓%3C/text%3E%3C/svg%3E' });
+      n.onclick = () => { window.focus(); if (convId) switchView(convId); n.close(); };
+      return 'browser';
+    } catch (e) { return 'error: ' + e.message; }
+  }
+  return 'Notification' in window ? 'blocked (permission: ' + Notification.permission + ')' : 'not supported';
+}
 let statusMode = localStorage.getItem('fc2_status') || 'auto';
 $('statusSelect').value = statusMode;
 function effectiveStatus() { if (statusMode === 'auto') return document.hidden ? 'away' : 'online'; return statusMode; }
@@ -809,6 +973,15 @@ function pushPresenceStatus() {
   r.onDisconnect().remove();
 }
 document.addEventListener('visibilitychange', () => { pushPresenceStatus(); if (!document.hidden) updateTitle(); });
+let isConnected = false, everConnected = false, lastConnectedAt = 0;
+db.ref('.info/connected').on('value', snap => {
+  isConnected = !!snap.val();
+  if (isConnected) { everConnected = true; lastConnectedAt = Date.now(); pushPresenceStatus(); }
+  const dot = $('connDot');
+  dot.classList.toggle('off', !isConnected);
+  dot.title = isConnected ? 'Connected' : 'Disconnected — reconnecting...';
+  $('connBanner').style.display = (!isConnected && everConnected) ? 'block' : 'none';
+});
 $('statusSelect').onchange = e => { statusMode = e.target.value; localStorage.setItem('fc2_status', statusMode); pushPresenceStatus(); };
 
 let audioCtx = null;
@@ -1238,6 +1411,15 @@ function renderServers() {
 function updateTitle() {
   const total = Object.keys(unreadMap).filter(k => k !== 'main').reduce((a, k) => a + (unreadMap[k] || 0), 0) + pings.length;
   document.title = total > 0 ? `(${total}) FruityChat V2` : 'FruityChat V2';
+  if (desk) desk.setBadge(total, total ? badgeImage(total) : '');
+}
+function badgeImage(n) {
+  const c = document.createElement('canvas'); c.width = c.height = 32;
+  const x = c.getContext('2d');
+  x.fillStyle = '#e53935'; x.beginPath(); x.arc(16, 16, 15, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#fff'; x.font = 'bold ' + (n > 9 ? 15 : 20) + 'px Segoe UI, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(n > 99 ? '99+' : String(n), 16, 17);
+  return c.toDataURL('image/png');
 }
 
 function watchConvo(r, convId) {
@@ -1264,8 +1446,11 @@ function watchConvo(r, convId) {
       }
       const isDm = isDmView(convId);
       const isPing = m.mentions && m.mentions.includes(uid);
-      if (wasUnread && notifyOk && (isDm || isPing) && document.hidden && 'Notification' in window && Notification.permission === 'granted') {
-        try { const n = new Notification(fromName + ' — FruityChat', { body: (m.text || '📎 attachment').slice(0, 100) }); n.onclick = () => { window.focus(); switchView(convId); }; } catch (e) {}
+      const wants = notifyMode === 'all' || (notifyMode === 'dmsPings' && (isDm || isPing));
+      if (wasUnread && notifyOk && wants && appInBackground()) {
+        const where = isDm ? '' : convId === 'main' ? ' in Main Chat' : convId.startsWith('vc:') ? ' in VC chat' : ' in ' + ((serversCache[(convId.split(':')[1])] || {}).name || 'a server');
+        const body = m.poll ? '📊 ' + m.text : (m.text || (m.attachment ? '📎 ' + (m.attachment.name || 'attachment') : '')).slice(0, 120);
+        desktopNotify(fromName + where, body, convId);
       }
     });
   }).catch(() => {});
@@ -1480,10 +1665,20 @@ function addMessage(m, key, prepend) {
   let replyHtml = '';
   if (m.replyTo) replyHtml = `<div class="replyPreview">↩ <b>${escapeHtml(m.replyTo.name)}</b>: ${escapeHtml((m.replyTo.text || '').slice(0, 60))}</div>`;
   const canDelete = m.uid === uid || isAdmin();
-  const canEdit = m.uid === uid && !!m.text && !m.action;
-  row.innerHTML = `<img class="avatar" src="${escapeAttr(safeImg(p.avatar))}"><div class="msgBody"><div class="msgHead"><span class="name"></span><span class="lvltag">Lv.${lvl}</span><span class="time" title="${escapeAttr(m.ts ? new Date(m.ts).toLocaleString() : '')}">${formatTime(m.ts)}</span><span class="edited">${m.edited ? '(edited)' : ''}</span></div>${replyHtml}<div class="txt${m.action ? ' action' : ''}"></div></div><div class="msgToolbar"><button class="reactBtn" title="React">😀</button><button class="replyBtn" title="Reply">↩</button>${canEdit ? '<button class="editBtn" title="Edit">✏️</button>' : ''}${canDelete ? '<button class="delBtn" title="Delete (Shift+click = no confirm)">🗑</button>' : ''}</div>`;
+  const canEdit = m.uid === uid && !!m.text && !m.action && !m.poll;
+  const canPinIt = canPin(view, m);
+  row.innerHTML = `<img class="avatar" src="${escapeAttr(safeImg(p.avatar))}"><div class="msgBody"><div class="msgHead"><span class="name"></span><span class="lvltag">Lv.${lvl}</span><span class="time" title="${escapeAttr(m.ts ? new Date(m.ts).toLocaleString() : '')}">${formatTime(m.ts)}</span><span class="edited">${m.edited ? '(edited)' : ''}</span></div>${replyHtml}<div class="txt${m.action ? ' action' : ''}"></div></div><div class="msgToolbar"><button class="reactBtn" title="React">😀</button><button class="replyBtn" title="Reply">↩</button>${canPinIt ? '<button class="pinBtn" title="Pin">📌</button>' : ''}${canEdit ? '<button class="editBtn" title="Edit">✏️</button>' : ''}${canDelete ? '<button class="delBtn" title="Delete (Shift+click = no confirm)">🗑</button>' : ''}</div>`;
   row.querySelector('.name').textContent = badgePrefix(m.uid) + displayNameOf(p);
-  row.querySelector('.txt').innerHTML = m.action ? '* ' + escapeHtml(displayNameOf(p)) + ' ' + formatMessage(m.text) : formatMessage(m.text);
+  row.querySelector('.txt').innerHTML = msgTextHtml(m, p);
+  if (canPinIt) row.querySelector('.pinBtn').onclick = () => pinMessage(view, key, m);
+  if (m.poll && Array.isArray(m.poll.opts)) {
+    const pollBox = document.createElement('div'); pollBox.className = 'pollBox';
+    row.querySelector('.txt').after(pollBox);
+    const votesRef = convRef.child(key).child('pollVotes');
+    const pollHandler = snap => renderPoll(pollBox, m.poll.opts, snap.val() || {}, votesRef);
+    votesRef.on('value', pollHandler);
+    activeReactionListeners.push({ ref: votesRef, handler: pollHandler });
+  }
   row.querySelector('.name').onclick = () => showProfile(m.uid);
   row.querySelector('img.avatar').onclick = () => showProfile(m.uid);
   row.querySelector('.replyBtn').onclick = () => startReply(key, row._msg);
@@ -1493,7 +1688,11 @@ function addMessage(m, key, prepend) {
     row.querySelector('.delBtn').onclick = async e => {
       e.stopPropagation();
       const r = convRef.child(key);
-      if (e.shiftKey || await uiConfirm('Delete this message?', 'Delete', true)) r.remove();
+      if (e.shiftKey || await uiConfirm('Delete this message?', 'Delete', true)) {
+        r.remove();
+        if (m.attachment && m.attachment.db) ref('files/' + m.attachment.db).remove();
+        ref('pins/' + typingKeyFor(view) + '/' + key).remove();
+      }
     };
   }
   const reactRef = convRef.child(key).child('reactions');
@@ -1527,8 +1726,112 @@ function updateMessage(m, key) {
   row._msg = m;
   if (old.text === m.text && !!old.edited === !!m.edited) return;
   const p = profilesCache[m.uid] || { name: 'Unknown' };
-  if (!row.querySelector('.editBox')) row.querySelector('.txt').innerHTML = m.action ? '* ' + escapeHtml(displayNameOf(p)) + ' ' + formatMessage(m.text) : formatMessage(m.text);
+  if (!row.querySelector('.editBox')) row.querySelector('.txt').innerHTML = msgTextHtml(m, p);
   row.querySelector('.edited').textContent = m.edited ? '(edited)' : '';
+}
+function msgTextHtml(m, p) {
+  if (m.poll) return '📊 <b>' + escapeHtml(m.text) + '</b>';
+  return m.action ? '* ' + escapeHtml(displayNameOf(p)) + ' ' + formatMessage(m.text) : formatMessage(m.text);
+}
+function renderPoll(box, opts, votes, votesRef) {
+  const counts = opts.map(() => 0);
+  Object.values(votes).forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+  const total = counts.reduce((a, b) => a + b, 0);
+  const mine = votes[uid];
+  box.innerHTML = '';
+  opts.forEach((o, i) => {
+    const pct = total ? Math.round((counts[i] / total) * 100) : 0;
+    const b = document.createElement('button'); b.className = 'pollOpt' + (mine === i ? ' mine' : '');
+    b.innerHTML = `<div class="bar" style="width:${pct}%"></div><span>${mine === i ? '✓ ' : ''}${escapeHtml(o)}</span><span class="cnt">${counts[i]} · ${pct}%</span>`;
+    b.onclick = () => { if (mine === i) votesRef.child(uid).remove(); else votesRef.child(uid).set(i); };
+    box.appendChild(b);
+  });
+  const t = document.createElement('div'); t.className = 'pollTotal'; t.textContent = `${total} vote${total === 1 ? '' : 's'} · click to vote`;
+  box.appendChild(t);
+}
+/* ---------- Pins ---------- */
+function canPin(view, m) {
+  if (isDmView(view) || isAdmin() || m.uid === uid) return true;
+  const sid = view.startsWith('srv') ? view.split(':')[1] : null;
+  return !!(sid && serversCache[sid] && serversCache[sid].owner === uid);
+}
+function pinMessage(view, key, m) {
+  const p = profilesCache[m.uid] || {};
+  ref('pins/' + typingKeyFor(view) + '/' + key).set({ uid: m.uid, name: displayNameOf(p), text: (m.text || (m.attachment ? '📎 ' + (m.attachment.name || 'attachment') : '')).slice(0, 200), ts: m.ts || Date.now(), by: uid });
+  toast('📌 Pinned', 'good');
+}
+async function openPins() {
+  const view = currentView;
+  const snap = await ref('pins/' + typingKeyFor(view)).once('value');
+  const pins = snap.val() || {};
+  openList('📌 Pinned messages', false);
+  const body = $('listBody'); body.innerHTML = '';
+  const keys = Object.keys(pins).sort((a, b) => (pins[b].ts || 0) - (pins[a].ts || 0));
+  if (!keys.length) { body.innerHTML = '<p class="muted">Nothing pinned here yet. Hover a message and click 📌 to pin it.</p>'; return; }
+  keys.forEach(k => {
+    const pn = pins[k];
+    const d = document.createElement('div'); d.className = 'listItem';
+    d.innerHTML = `<div class="meta">${escapeHtml(pn.name || '')} · ${formatTime(pn.ts)}</div><div>${escapeHtml(pn.text || '')}</div>`;
+    d.onclick = () => { closeList(); jumpToMessageDeep(k); };
+    if (canPin(view, { uid: pn.uid })) {
+      const un = document.createElement('button'); un.textContent = 'Unpin'; un.style.cssText = 'float:right;font-size:10px;';
+      un.onclick = e => { e.stopPropagation(); ref('pins/' + typingKeyFor(view) + '/' + k).remove(); d.remove(); };
+      d.prepend(un);
+    }
+    body.appendChild(d);
+  });
+}
+/* ---------- Search ---------- */
+let searchCache = [];
+async function openSearch() {
+  const view = currentView;
+  openList('🔍 Search this chat', true);
+  $('listBody').innerHTML = '<p class="muted">Loading messages...</p>';
+  const snap = await getConvoRef(view).limitToLast(800).once('value');
+  searchCache = [];
+  snap.forEach(c => { const m = c.val(); if (m) searchCache.push({ key: c.key, m }); });
+  searchCache.reverse();
+  runSearch();
+  $('listSearch').oninput = runSearch;
+}
+function runSearch() {
+  const q = $('listSearch').value.trim().toLowerCase();
+  const body = $('listBody'); body.innerHTML = '';
+  if (!q) { body.innerHTML = `<p class="muted">Type to search the last ${searchCache.length} messages. Try a word or @name.</p>`; return; }
+  const qName = q.startsWith('@') ? q.slice(1) : null;
+  const hits = searchCache.filter(({ m }) => {
+    const p = profilesCache[m.uid] || {};
+    if (qName) return (p.name || '').toLowerCase().includes(qName) || displayNameOf(p).toLowerCase().includes(qName);
+    return (m.text || '').toLowerCase().includes(q) || ((m.attachment || {}).name || '').toLowerCase().includes(q);
+  }).slice(0, 60);
+  if (!hits.length) { body.innerHTML = '<p class="muted">No matches.</p>'; return; }
+  const re = qName ? null : new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  hits.forEach(({ key, m }) => {
+    const d = document.createElement('div'); d.className = 'listItem';
+    let t = escapeHtml((m.text || (m.attachment ? '📎 ' + (m.attachment.name || 'attachment') : '')).slice(0, 220));
+    if (re) t = t.replace(re, x => `<mark>${x}</mark>`);
+    d.innerHTML = `<div class="meta">${escapeHtml(displayNameOf(profilesCache[m.uid]))} · ${formatTime(m.ts)}</div><div>${t}</div>`;
+    d.onclick = () => { closeList(); jumpToMessageDeep(key); };
+    body.appendChild(d);
+  });
+}
+function openList(title, withSearch) {
+  $('listTitle').textContent = title;
+  $('listSearch').style.display = withSearch ? 'block' : 'none';
+  $('listSearch').value = '';
+  $('listOverlay').style.display = 'flex';
+  if (withSearch) setTimeout(() => $('listSearch').focus(), 30);
+}
+function closeList() { $('listOverlay').style.display = 'none'; }
+$('closeList').onclick = closeList;
+$('pinsBtn').onclick = openPins;
+$('searchBtn').onclick = openSearch;
+async function jumpToMessageDeep(key) {
+  for (let i = 0; i < 30 && !document.querySelector(`#messages .msg[data-key="${key}"]`) && oldestLoadedKey; i++) {
+    if (key >= oldestLoadedKey) break;
+    await loadMoreMessages();
+  }
+  jumpToMessage(key);
 }
 function startEdit(row, key, convRef) {
   if (row.querySelector('.editBox')) return;
@@ -1553,12 +1856,12 @@ function startEdit(row, key, convRef) {
 }
 
 function loadMoreMessages() {
-  if (loadingMore || !oldestLoadedKey) return;
+  if (loadingMore || !oldestLoadedKey) return Promise.resolve();
   loadingMore = true;
   const box = $('messages');
   const prevHeight = box.scrollHeight;
   const viewAtStart = currentView;
-  getConvoRef(currentView).orderByKey().endBefore(oldestLoadedKey).limitToLast(30).once('value').then(snap => {
+  return getConvoRef(currentView).orderByKey().endBefore(oldestLoadedKey).limitToLast(30).once('value').then(snap => {
     if (viewAtStart !== currentView) { loadingMore = false; return; }
     const items = [];
     snap.forEach(c => { items.push({ key: c.key, val: c.val() }); });
@@ -1636,13 +1939,18 @@ function handleCommand(text) {
   const cmd = parts[0].toLowerCase();
   const arg = parts.slice(1).join(' ');
   if (cmd === '/help') {
-    let msg = 'Commands: /me action · /shrug · /tableflip · /roll   Formatting: **bold** *italic* __underline__ ~~strike~~ `code` ||spoiler|| # heading';
+    let msg = 'Commands: /poll Q | A | B · /me action · /shrug · /tableflip · /roll   Formatting: **bold** *italic* __underline__ ~~strike~~ `code` ||spoiler|| # heading';
     if (isAdmin()) msg += ' · Admin: /ban name · /unban name · /admin name · /deadmin name';
     flash(msg); return null;
   }
   if (cmd === '/me') { if (!arg) { flash('Usage: /me waves', true); return null; } return { text: arg, action: true }; }
   if (cmd === '/shrug') return { text: (arg ? arg + ' ' : '') + '¯\\_(ツ)_/¯' };
   if (cmd === '/tableflip') return { text: (arg ? arg + ' ' : '') + '(╯°□°)╯︵ ┻━┻' };
+  if (cmd === '/poll') {
+    const bits = arg.split('|').map(x => x.trim()).filter(Boolean);
+    if (bits.length < 3) { flash('Usage: /poll Question | option 1 | option 2 (up to 8 options)', true); return null; }
+    return { text: bits[0].slice(0, 200), poll: { opts: bits.slice(1, 9).map(o => o.slice(0, 80)) } };
+  }
   if (cmd === '/roll') { const n = Math.floor(Math.random() * 6) + 1; return { text: `🎲 rolled a **${n}**` }; }
   if (['/ban', '/unban', '/admin', '/deadmin'].includes(cmd)) {
     if (!isAdmin()) { flash("You don't have permission to do that.", true); return null; }
@@ -1760,11 +2068,13 @@ document.addEventListener('click', e => { if (!e.target.closest('#emojiPickerPan
 function openImageLightbox(url) { $('imgLightboxImg').src = url; $('imgLightboxOverlay').style.display = 'flex'; }
 $('imgLightboxOverlay').onclick = () => { $('imgLightboxOverlay').style.display = 'none'; $('imgLightboxImg').src = ''; };
 function renderAttachment(container, a, onLoad) {
-  if (!a || typeof a.url !== 'string' || !/^(https:|data:)/.test(a.url)) return;
+  if (!a) return;
   const wrap = document.createElement('div');
   wrap.className = 'attachWrap';
   const type = a.type || '';
-  if (type.startsWith('image/')) {
+  if (a.db) { renderDbAttachment(wrap, a, onLoad); }
+  else if (typeof a.url !== 'string' || !/^(https:|data:)/.test(a.url)) return;
+  else if (type.startsWith('image/')) {
     const img = document.createElement('img'); img.src = a.url; img.className = 'attachImg'; img.loading = 'lazy';
     img.onclick = () => openImageLightbox(a.url);
     if (onLoad) img.onload = onLoad;
@@ -1784,13 +2094,83 @@ function renderAttachment(container, a, onLoad) {
   if (txt) txt.after(wrap); else container.appendChild(wrap);
 }
 function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
-function attachLimitBytes() { return hasFrugo(uid) ? 700 * 1024 * 1024 : 300 * 1024 * 1024; }
+function attachLimitBytes() { return hasFrugo(uid) ? 50 * 1024 * 1024 : 25 * 1024 * 1024; }
+/* Files are split into small pieces and saved in the Realtime Database (no paid Storage plan needed). */
+const CHUNK_BYTES = 384 * 1024;
+function blobToBase64(blob) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = rej; r.readAsDataURL(blob); }); }
+async function uploadToDb(file, onProgress) {
+  const id = ref('files').push().key;
+  const total = Math.max(1, Math.ceil(file.size / CHUNK_BYTES));
+  await ref('files/' + id + '/meta').set({ name: file.name, type: file.type || 'application/octet-stream', size: file.size, chunks: total, uid, ts: TS, done: false });
+  for (let i = 0; i < total; i++) {
+    const b64 = await blobToBase64(file.slice(i * CHUNK_BYTES, (i + 1) * CHUNK_BYTES));
+    await withTimeout(ref('files/' + id + '/c/' + i).set(b64), 60000, 'Upload timed out — check your connection.');
+    if (onProgress) onProgress(Math.round(((i + 1) / total) * 100));
+  }
+  await ref('files/' + id + '/meta/done').set(true);
+  return { db: id, type: file.type || 'application/octet-stream', name: file.name, size: file.size };
+}
+const dbFileCache = {};
+async function loadDbFile(id, onProgress) {
+  if (dbFileCache[id]) return dbFileCache[id];
+  const meta = (await ref('files/' + id + '/meta').once('value')).val();
+  if (!meta) throw new Error('This file was deleted.');
+  const parts = new Array(meta.chunks);
+  let done = 0, next = 0;
+  async function worker() {
+    while (next < meta.chunks) {
+      const i = next++;
+      const b64 = (await ref('files/' + id + '/c/' + i).once('value')).val() || '';
+      const bin = atob(b64); const arr = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+      parts[i] = arr; done++;
+      if (onProgress) onProgress(Math.round((done / meta.chunks) * 100));
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const url = URL.createObjectURL(new Blob(parts, { type: meta.type }));
+  dbFileCache[id] = url;
+  return url;
+}
+function fileIcon(type, name) {
+  if (type.startsWith('video/')) return '🎬'; if (type.startsWith('audio/')) return '🎵'; if (type.startsWith('image/')) return '🖼️';
+  if (/\.(zip|rar|7z)$/i.test(name)) return '🗜️'; if (/\.(pdf)$/i.test(name)) return '📕'; if (/\.(txt|md|doc|docx)$/i.test(name)) return '📄';
+  return '📎';
+}
+function renderDbAttachment(wrap, a, onLoad) {
+  const type = a.type || '';
+  const card = document.createElement('div'); card.className = 'fileCard';
+  const playable = type.startsWith('video/') || type.startsWith('audio/');
+  card.innerHTML = `<span class="ficon">${fileIcon(type, a.name || '')}</span><div style="flex:1;min-width:0;"><div class="fname"></div><div class="fsize">${a.size ? fmtSize(a.size) : ''}</div></div>`;
+  card.querySelector('.fname').textContent = a.name || 'file';
+  const btn = document.createElement('button'); btn.className = 'primary';
+  btn.textContent = playable ? '▶ Play' : '⬇ Download';
+  card.appendChild(btn); wrap.appendChild(card);
+  const show = url => {
+    if (type.startsWith('image/')) { const img = document.createElement('img'); img.src = url; img.className = 'attachImg'; img.onclick = () => openImageLightbox(url); if (onLoad) img.onload = onLoad; card.replaceWith(img); return; }
+    if (playable) {
+      const el = document.createElement(type.startsWith('video/') ? 'video' : 'audio');
+      el.src = url; el.controls = true; el.autoplay = true; if (type.startsWith('video/')) el.className = 'attachImg';
+      const dl = document.createElement('a'); dl.href = url; dl.download = a.name || 'file'; dl.textContent = '⬇ Save'; dl.style.cssText = 'display:block;font-size:11px;margin-top:2px;';
+      card.replaceWith(el); el.after(dl); return;
+    }
+    const link = document.createElement('a'); link.href = url; link.download = a.name || 'file'; document.body.appendChild(link); link.click(); link.remove();
+    btn.textContent = '⬇ Download again'; btn.disabled = false;
+  };
+  const go = async () => {
+    btn.disabled = true;
+    try { show(await loadDbFile(a.db, pct => { btn.textContent = `Loading ${pct}%`; })); }
+    catch (e) { btn.textContent = '⚠️ ' + e.message; }
+  };
+  btn.onclick = go;
+  if (type.startsWith('image/') && (a.size || 0) < 4 * 1024 * 1024) go();
+}
 let pendingAttachment = null;
 $('attachBtn').onclick = () => $('attachInput').click();
 function clearPendingAttachment() { pendingAttachment = null; $('attachPreviewBar').style.display = 'none'; $('attachInput').value = ''; }
 function setPendingAttachment(file) {
   if (!file) return;
-  if (file.size > attachLimitBytes()) { uiAlert(`File too large — limit is ${hasFrugo(uid) ? '700MB' : '300MB'}.`); return; }
+  if (file.size > attachLimitBytes()) { uiAlert(`File too large — the limit is ${hasFrugo(uid) ? '50MB (Frugo)' : '25MB (50MB with Frugo 🍹)'}.`); return; }
   pendingAttachment = file;
   const bar = $('attachPreviewBar');
   bar.innerHTML = '';
@@ -1808,20 +2188,16 @@ $('msgInput').addEventListener('paste', e => {
   for (const it of items) { if (it.kind === 'file') { const f = it.getAsFile(); if (f) { e.preventDefault(); setPendingAttachment(f); return; } } }
 });
 async function uploadAttachment(file) {
-  try {
-    const safeName = file.name.replace(/[^\w.\-]+/g, '_').slice(-80);
-    const url = await uploadBlob(file, `attachments/${uid}_${Date.now()}_${safeName}`, pct => setStatus(`Uploading attachment... ${pct}%`, false));
-    return { url, type: file.type || 'application/octet-stream', name: file.name, size: file.size };
-  } catch (e) {
-    // Fallback: small pictures can be stored straight in the database
-    if (file.type.startsWith('image/')) {
-      let dataUrl;
-      if (file.type === 'image/gif' && file.size < 600 * 1024) dataUrl = await fileToDataUrl(file);
-      else dataUrl = await shrinkImage(await fileToDataUrl(file), 1280, 0.8);
-      if (dataUrl.length < 900000) return { url: dataUrl, type: dataUrl.startsWith('data:image/gif') ? 'image/gif' : 'image/jpeg', name: file.name };
-    }
-    throw new Error('File uploads need Firebase Storage set up (pictures still work).');
+  const progress = pct => setStatus(`Uploading ${file.name}... ${pct}%`, false);
+  // Pictures: shrink and store inline (fast, shows instantly for everyone)
+  if (file.type.startsWith('image/') && file.type !== 'image/svg+xml') {
+    let dataUrl;
+    if (file.type === 'image/gif') { if (file.size < 600 * 1024) dataUrl = await fileToDataUrl(file); }
+    else dataUrl = await shrinkImage(await fileToDataUrl(file), 1280, 0.8);
+    if (dataUrl && dataUrl.length < 900000) return { url: dataUrl, type: dataUrl.startsWith('data:image/gif') ? 'image/gif' : 'image/jpeg', name: file.name };
   }
+  // Videos, music, big GIFs and other files: saved in pieces
+  return await uploadToDb(file, progress);
 }
 
 const dropZone = $('chat');
@@ -1947,12 +2323,12 @@ async function trySend() {
   if (sending) return;
   const input = $('msgInput');
   let text = input.value.trim();
-  let action = false;
+  let action = false, pollData = null;
   if (!text && !pendingAttachment) return;
   if (text.startsWith('/') && !text.startsWith('//')) {
     const r = handleCommand(text);
     if (!r) { input.value = ''; autoGrowInput(); return; }
-    text = r.text; action = !!r.action;
+    text = r.text; action = !!r.action; pollData = r.poll || null;
   }
   const limit = hasFrugo(uid) ? 2500 : 1500;
   if (text.length > limit) { flash(`Message too long (max ${limit} characters).`, true); return; }
@@ -1990,6 +2366,7 @@ async function trySend() {
   if (replyContext && replyContext.uid !== uid && !mentions.includes(replyContext.uid)) mentions.push(replyContext.uid);
   const payload = { uid, text, ts: TS, mentions };
   if (action) payload.action = true;
+  if (pollData) payload.poll = pollData;
   if (replyContext) payload.replyTo = { key: replyContext.key, uid: replyContext.uid, name: replyContext.name, text: replyContext.text };
   if (attachmentData) payload.attachment = attachmentData;
   getConvoRef(view).push(payload);
@@ -2036,11 +2413,96 @@ $('msgInput').onkeydown = e => {
 };
 
 /* ---------- Download app ---------- */
-if (IS_APP) $('downloadAppBtn').style.display = 'none';
-$('downloadAppBtn').onclick = async () => {
-  const ok = await uiDialog({ title: 'FruityChat for Windows 🍓', message: 'Download the FruityChat V2 desktop app (.exe)?\n\nIt opens straight into FruityChat in its own window, with notifications and screen sharing.\n\nUse your recovery code (Settings) to log in on the app.', okText: '⬇️ Download', cancelText: 'Not now' });
-  if (ok) window.open(EXE_URL, '_blank');
+function cmpVer(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; }
+function openDownloads(showOld) {
+  const latest = VERSIONS[0];
+  const body = $('downloadBody');
+  const mineV = desk ? desk.version : (IS_APP ? '2.0.0' : null);
+  body.innerHTML = `
+    <p style="margin-top:0;">The FruityChat desktop app opens straight into FruityChat in its own window, with desktop notifications, a taskbar badge, tray icon and screen sharing.</p>
+    ${mineV ? `<p class="muted" style="font-size:11px;">You're using app version ${escapeHtml(mineV)}.</p>` : ''}
+    <div class="verRow"><div><b>Version ${latest.v}</b> <small class="muted">· newest · ${latest.date}</small><div class="vnotes">${escapeHtml(latest.notes)}</div></div>
+      <button class="primary" data-tag="${latest.tag}">⬇️ Download</button></div>
+    <p class="muted" style="font-size:10.5px;">Log in on the app with your recovery code (Settings → Your Recovery Code). If Windows says "unrecognized app", click More info → Run anyway.</p>
+    <a href="#" id="showOlderLink" style="font-size:11px;color:var(--accent);">${showOld ? 'Hide older versions' : 'Show more...'}</a>
+    <div id="olderVersions" style="display:${showOld ? 'block' : 'none'};"></div>`;
+  const older = $('olderVersions');
+  VERSIONS.slice(1).forEach(ver => {
+    const row = document.createElement('div'); row.className = 'verRow';
+    row.innerHTML = `<div><b>Version ${ver.v}</b> <small class="muted">· ${ver.date}</small><div class="vnotes">${escapeHtml(ver.notes)}</div><div class="warnNote">⚠️ Old version — no longer updated. Some features (like notifications) won't work.</div></div><button data-tag="${ver.tag}">⬇️</button>`;
+    older.appendChild(row);
+  });
+  body.querySelectorAll('button[data-tag]').forEach(b => b.onclick = () => { window.open(exeUrlFor(b.dataset.tag), '_blank'); toast('Download started ⬇️', 'good'); });
+  $('showOlderLink').onclick = e => { e.preventDefault(); openDownloads(!showOld); };
+  $('downloadOverlay').style.display = 'flex';
+}
+$('downloadAppBtn').onclick = () => openDownloads(false);
+$('closeDownload').onclick = () => $('downloadOverlay').style.display = 'none';
+if (IS_APP) {
+  $('downloadAppBtn').style.display = 'none';
+  const mineV = desk ? desk.version : '2.0.0';
+  if (cmpVer(mineV, APP_VERSION) < 0) {
+    const bar = $('updateBar');
+    bar.innerHTML = `🎉 FruityChat app ${APP_VERSION} is out (you have ${escapeHtml(mineV)}) — it fixes notifications! <button id="updateNowBtn">Download</button>`;
+    bar.style.display = 'block';
+    $('updateNowBtn').onclick = () => openDownloads(false);
+  }
+}
+if (desk) {
+  desk.onOpen(tag => { if (tag && chatStarted) switchView(tag); });
+  $('desktopRow').style.display = 'block';
+  $('desktopVer').textContent = 'v' + desk.version;
+  desk.getSettings().then(st => { $('startupToggle').checked = !!st.startWithWindows; $('trayToggle').checked = st.closeToTray !== false; }).catch(() => {});
+  $('startupToggle').onchange = e => desk.setSetting('startWithWindows', e.target.checked).then(() => toast(e.target.checked ? 'FruityChat will start with Windows' : 'Won\'t start with Windows', 'good'));
+  $('trayToggle').onchange = e => desk.setSetting('closeToTray', e.target.checked);
+}
+
+/* ---------- What's new (shown once per version) ---------- */
+const WHATS_NEW = '🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
+function maybeShowWhatsNew() {
+  if (localStorage.getItem('fc2_seen') === '2.1') return;
+  localStorage.setItem('fc2_seen', '2.1');
+  if (!localStorage.getItem('fc2_drafts') && !profile) return;
+  setTimeout(() => uiDialog({ title: "What's new in FruityChat 2.1 ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false }), 1200);
+}
+
+/* ---------- Dev Console ---------- */
+function devLog(msg) { const el = $('devLog'); el.textContent += `[${new Date().toLocaleTimeString()}] ${msg}\n`; el.scrollTop = el.scrollHeight; }
+const DEV_ACTIONS = [
+  ['🔔 Run notification', async () => {
+    if (!desk && 'Notification' in window && Notification.permission === 'default') devLog('Asking for permission: ' + await Notification.requestPermission());
+    devLog('Notification sent via: ' + desktopNotify('FruityChat test 🍓', 'If you can see this, notifications work!', ''));
+  }],
+  ['⏱️ Notification in 5s', () => { devLog('Minimize or switch windows now... sending in 5 seconds'); setTimeout(() => devLog('Sent via: ' + desktopNotify('FruityChat test 🍓', 'This came in while you were away!', '')), 5000); }],
+  ['🔊 Play ping sound', () => { const was = soundOn; soundOn = true; pingSound(); soundOn = was; devLog('Played ping sound' + (was ? '' : ' (ping sound is OFF in settings)')); }],
+  ['🍞 Show a toast', () => { toast('Hello from the Dev Console! 🍓', 'good'); devLog('Toast shown'); }],
+  ['🛎️ Fake ping', () => { pings.push({ key: 'test', convId: currentView, from: 'Dev Console', text: 'This is a test ping' }); renderPings(); pingSound(); devLog('Added a fake ping to the 🔔 bell'); }],
+  ['📶 Connection test', async () => {
+    devLog('Connected: ' + isConnected);
+    const t0 = performance.now();
+    try { await withTimeout(ref('devPing/' + uid).set(Date.now()), 8000, 'write timeout'); const t1 = performance.now(); await ref('devPing/' + uid).remove(); devLog(`Database round trip: ${Math.round(t1 - t0)}ms ✓`); }
+    catch (e) { devLog('Connection test FAILED: ' + e.message); }
+  }],
+  ['🟢 Re-send online status', () => { pushPresenceStatus(); devLog('Presence pushed: ' + effectiveStatus() + ' (mode ' + statusMode + ')'); }],
+  ['📋 Copy debug info', () => {
+    const info = { uid, name: profile && profile.name, site: location.href.split('#')[0], app: desk ? 'desktop ' + desk.version : (IS_APP ? 'desktop 2.0.0' : 'browser'), connected: isConnected, theme: document.body.dataset.theme, notify: notifyMode, notifPerm: 'Notification' in window ? Notification.permission : 'n/a', status: statusMode, ua: navigator.userAgent };
+    devLog(JSON.stringify(info, null, 1)); copyText(JSON.stringify(info));
+  }],
+  ['📳 Flash taskbar', () => { if (desk) { desk.flash(true); devLog('Flashing taskbar (switch to another window to see it)'); } else devLog('Only works in the desktop app'); }],
+  ['🔴 Test taskbar badge', () => { if (desk) { desk.setBadge(3, badgeImage(3)); devLog('Badge set to 3 for 5 seconds'); setTimeout(updateTitle, 5000); } else devLog('Only works in the desktop app'); }],
+  ['🧰 Open DevTools', () => { if (desk) { desk.openDevTools(); devLog('DevTools opened'); } else devLog('In a browser press F12 (or Ctrl+Shift+I)'); }],
+  ['🧹 Clear drafts & cooldowns', () => { Object.keys(localStorage).filter(k => k.startsWith('fc2_game_cd_') || k === 'fc2_drafts').forEach(k => localStorage.removeItem(k)); drafts = {}; devLog('Cleared drafts and game cooldowns'); }],
+  ['✨ Show "What\'s new"', () => uiDialog({ title: "What's new in FruityChat 2.1 ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false })],
+  ['🔄 Reload', () => location.reload()]
+];
+$('devConsoleBtn').onclick = () => {
+  const grid = $('devGrid'); grid.innerHTML = '';
+  DEV_ACTIONS.forEach(([label, fn]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { try { fn(); } catch (e) { devLog('Error: ' + e.message); } }; grid.appendChild(b); });
+  $('devLog').textContent = '';
+  devLog(`FruityChat web 2.1 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
+  $('devOverlay').style.display = 'flex';
 };
+$('closeDev').onclick = () => $('devOverlay').style.display = 'none';
 
 /* ---------- User directory ---------- */
 let dirFilter = 'online', dirSearchTerm = '';
@@ -2755,7 +3217,7 @@ $('dmFromProfileBtn').onclick = () => { $('overlay').style.display = 'none'; if 
 $('closeProfile').onclick = () => $('overlay').style.display = 'none';
 
 /* ---------- Close overlays by clicking the dark background / Esc ---------- */
-['overlay', 'frugoOverlay', 'dirOverlay', 'adminTagOverlay', 'serverSettingsOverlay', 'supportOverlay', 'ticketsOverlay'].forEach(id => {
+['overlay', 'frugoOverlay', 'dirOverlay', 'devOverlay', 'downloadOverlay', 'listOverlay', 'adminTagOverlay', 'serverSettingsOverlay', 'supportOverlay', 'ticketsOverlay'].forEach(id => {
   $(id).addEventListener('mousedown', e => { if (e.target.id === id) e.currentTarget.style.display = 'none'; });
 });
 document.addEventListener('keydown', e => {
@@ -2780,7 +3242,8 @@ $('sideScrim').onclick = () => document.body.classList.remove('sideOpen');
 if (profile) {
   $('setupWrap').style.display = 'none';
   enterChat();
-} else { openForm('setup'); }
+  maybeShowWhatsNew();
+} else { localStorage.setItem('fc2_seen', '2.1'); openForm('setup'); }
 </script>
 </body>
 </html>
