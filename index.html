@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FruityChat V2</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff6b6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FruityChat">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍓%3C/text%3E%3C/svg%3E">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
@@ -140,6 +146,19 @@
     --hover:#ffe6f4; --hover-text:inherit; --own-msg-bg:#fff0f8; --mention-color:#d63391; --radius:18px; --bw:1px; --fs:13px;
     --font:'Comic Sans MS','Segoe UI',sans-serif; --win-shadow:0 20px 50px rgba(200,80,160,.3);
   }
+
+  body[data-theme="roblox"] {
+    --body-bg:#121416; --face:#232527; --face-dark:#393b3d; --face-light:#393b3d; --btn-bg:#393b3d; --text:#ffffff; --muted:#a8acb1;
+    --titlebar-grad:#191b1d; --titlebar-text:#ffffff; --accent:#335fff; --input-bg:#191b1d; --side-bg:#1b1d1f;
+    --hover:#2f3133; --hover-text:inherit; --own-msg-bg:#272a35; --mention-color:#7d9bff; --radius:8px; --bw:1px; --fs:13px;
+    --font:'Builder Sans','Gotham','Montserrat','Segoe UI',Arial,sans-serif; --win-shadow:0 18px 50px rgba(0,0,0,.6);
+  }
+  body[data-theme="roblox"] button.primary { background:#00b06f; border-color:#00b06f; border-radius:8px; }
+  body[data-theme="roblox"] .titlebar .logo, body[data-theme="roblox"] .sechdr { font-weight:800; }
+  body[data-theme="roblox"] .msg .txt a { color:#7d9bff; }
+  .gameCanvas { width:100%; border-radius:8px; display:block; outline:none; touch-action:none; background:#000; }
+  .whackGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+  .whackGrid button { height:58px; font-size:28px; }
 
   html, body { height:100%; }
   body {
@@ -460,6 +479,7 @@
             <option value="midnight">Midnight</option>
             <option value="bubblegum">Bubblegum</option>
             <option value="matrix">Matrix</option>
+            <option value="roblox">Roblox-style</option>
           </optgroup>
           <optgroup label="Classic">
             <option value="98">Windows 98</option>
@@ -544,6 +564,7 @@
         <option value="midnight">Midnight</option>
         <option value="bubblegum">Bubblegum</option>
         <option value="matrix">Matrix</option>
+        <option value="roblox">Roblox-style</option>
         <option value="98">Windows 98</option>
         <option value="xp">Windows XP</option>
         <option value="win7">Windows 7</option>
@@ -577,7 +598,7 @@
     <div class="btns">
       <span class="connDot" id="connDot" title="Connected"></span>
       <span class="statsTag" id="statsDisplay">Lv.0 · 0🍹</span>
-      <button class="tb hideSmall" id="downloadAppBtn" title="Download the Windows app">⬇️ Get the App</button>
+      <button class="tb" id="downloadAppBtn" title="Get the app (Windows, Android, iPad)">⬇️<span class="lbl"> Get the App</span></button>
       <button class="tb" id="adminGearBtn" style="display:none;" title="Admin: custom tags">⚙️</button>
       <button class="tb" id="ticketsBtn" style="display:none;" title="Support tickets">🎫<span id="ticketsBadge"></span></button>
       <button class="tb" id="supportBtn" title="Support">🆘</button>
@@ -2433,6 +2454,9 @@ $('msgInput').onkeydown = e => {
 
 /* ---------- Download app ---------- */
 function cmpVer(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; }
+let pwaPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); pwaPrompt = e; });
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !IS_APP) navigator.serviceWorker.register('sw.js').catch(() => {});
 async function openDownloads(showOld) {
   $('downloadBody').innerHTML = '<p class="muted">Loading versions...</p>';
   $('downloadOverlay').style.display = 'flex';
@@ -2447,6 +2471,11 @@ async function openDownloads(showOld) {
       <button class="primary" data-i="0">⬇️ Download</button></div>
     ${desk && desk.autoUpdate ? '<p class="muted" style="font-size:10.5px;">Your app updates itself — no need to download again.</p>' : ''}
     <p class="muted" style="font-size:10.5px;">Log in on the app with your recovery code (Settings → Your Recovery Code). If Windows says "unrecognized app", click More info → Run anyway.</p>
+    <div class="divider"><b>📱 Phone / iPad</b>
+      <p style="font-size:11px;margin:4px 0;"><b>Android:</b> open this site in Chrome → ⋮ menu → <b>Install app</b> (or "Add to Home screen").<br><b>iPad / iPhone:</b> open this site in Safari → Share button <b>⬆</b> → <b>Add to Home Screen</b>.<br>It then opens full-screen like a real app.</p>
+      <button id="pwaInstallBtn" class="primary" style="display:${pwaPrompt ? 'inline-block' : 'none'};">📲 Install on this device</button>
+      <button id="copySiteBtn">🔗 Copy site link</button>
+    </div>
     <a href="#" id="showOlderLink" style="font-size:11px;color:var(--accent);">${showOld ? 'Hide older versions' : 'Show more...'}</a>
     <div id="olderVersions" style="display:${showOld ? 'block' : 'none'};"></div>`;
   const older = $('olderVersions');
@@ -2458,6 +2487,8 @@ async function openDownloads(showOld) {
   if (VERSIONS.length < 2) older.innerHTML = '<p class="muted" style="font-size:11px;">No older versions.</p>';
   body.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { window.open(exeUrlFor(VERSIONS[+b.dataset.i]), '_blank'); toast('Download started ⬇️', 'good'); });
   $('showOlderLink').onclick = e => { e.preventDefault(); openDownloads(!showOld); };
+  $('copySiteBtn').onclick = () => copyText(SITE_URL);
+  $('pwaInstallBtn').onclick = async () => { if (!pwaPrompt) return; pwaPrompt.prompt(); const r = await pwaPrompt.userChoice; if (r.outcome === 'accepted') toast('📲 Installed!', 'good'); pwaPrompt = null; };
 }
 $('downloadAppBtn').onclick = () => openDownloads(false);
 $('closeDownload').onclick = () => $('downloadOverlay').style.display = 'none';
@@ -2499,10 +2530,10 @@ if (desk) {
 }
 
 /* ---------- What's new (shown once per version) ---------- */
-const WHATS_NEW = '⬆️ The desktop app now updates itself (app 2.2 and newer)\n🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
+const WHATS_NEW = '🎮 4 new Frugo games — including 2 in 3D: Fruit Dash 3D and Tower Stack 3D\n📱 Install FruityChat on Android & iPad (⬇️ button)\n🟩 New Roblox-style theme\n⬆️ The desktop app now updates itself (app 2.2 and newer)\n🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
 function maybeShowWhatsNew() {
-  if (localStorage.getItem('fc2_seen') === '2.2') return;
-  localStorage.setItem('fc2_seen', '2.2');
+  if (localStorage.getItem('fc2_seen') === '2.3') return;
+  localStorage.setItem('fc2_seen', '2.3');
   if (!localStorage.getItem('fc2_drafts') && !profile) return;
   setTimeout(() => uiDialog({ title: "What's new in FruityChat ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false }), 1200);
 }
@@ -2546,7 +2577,7 @@ $('devConsoleBtn').onclick = () => {
   const grid = $('devGrid'); grid.innerHTML = '';
   DEV_ACTIONS.forEach(([label, fn]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { try { fn(); } catch (e) { devLog('Error: ' + e.message); } }; grid.appendChild(b); });
   $('devLog').textContent = '';
-  devLog(`FruityChat web 2.2 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
+  devLog(`FruityChat web 2.3 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
   $('devOverlay').style.display = 'flex';
 };
 $('closeDev').onclick = () => $('devOverlay').style.display = 'none';
@@ -2826,7 +2857,11 @@ const GAMES = [
   { id: 'color', name: 'Color Match', diff: 'Medium', reward: 10 },
   { id: 'typing', name: 'Typing Race', diff: 'Medium', reward: 15, isNew: true },
   { id: 'memory', name: 'Number Memory', diff: 'Hard', reward: 20 },
-  { id: 'simon', name: 'Simon Says', diff: 'Hard', reward: 25 }
+  { id: 'simon', name: 'Simon Says', diff: 'Hard', reward: 25 },
+  { id: 'whack', name: 'Whack-a-Fruit', diff: 'Easy', reward: 15, isNew: true },
+  { id: 'hilo', name: 'Higher or Lower', diff: 'Medium', reward: 15, isNew: true },
+  { id: 'runner', name: 'Fruit Dash 3D', diff: 'Hard · 3D', reward: 35, isNew: true },
+  { id: 'stack', name: 'Tower Stack 3D', diff: 'Hard · 3D', reward: 40, isNew: true }
 ];
 function gameCooldownLeft(id) { const t = parseInt(localStorage.getItem('fc2_game_cd_' + id) || '0'); return Math.max(0, t - Date.now()); }
 let gameInProgress = false;
@@ -2860,6 +2895,7 @@ function finishGame(game, reward) {
 function playGame(g) {
   const area = $('gamePlayArea');
   gameInProgress = true; renderGamesTab();
+  setTimeout(() => area.scrollIntoView({ behavior: 'smooth', block: 'end' }), 60);
   if (g.id === 'math') {
     const a = Math.floor(Math.random() * 20) + 1, b = Math.floor(Math.random() * 20) + 1;
     area.innerHTML = `<p>${a} + ${b} = ?</p><input type="number" id="mathAns"> <button id="mathSubmit" class="primary">Submit</button>`;
@@ -2913,6 +2949,10 @@ function playGame(g) {
       }
     };
     inp.focus();
+  } else if (g.id === 'whack') { gameWhack(g, area);
+  } else if (g.id === 'hilo') { gameHiLo(g, area);
+  } else if (g.id === 'runner') { gameRunner(g, area);
+  } else if (g.id === 'stack') { gameStack(g, area);
   } else if (g.id === 'simon') {
     const seq = Array.from({ length: 5 }, () => Math.floor(Math.random() * 4));
     const colors = ['#e33', '#36e', '#2a6', '#dd3'];
@@ -2939,6 +2979,175 @@ function playGame(g) {
       });
     }
   }
+}
+
+/* ---------- New games (2.3) ---------- */
+function gameWhack(g, area) {
+  const FRUITS = ['🍓', '🍉', '🍍', '🍌', '🍒', '🥭', '🍋'];
+  area.innerHTML = `<p style="margin-top:0;">Hit the fruit! <b id="whScore">0</b> hits · <span id="whTime">15</span>s</p><div class="whackGrid" id="whGrid"></div>`;
+  const grid = $('whGrid'); let hits = 0, active = -1, ended = false, popT;
+  const cells = Array.from({ length: 9 }, (_, i) => { const b = document.createElement('button'); b.onclick = () => { if (ended) return; if (i === active) { hits++; $('whScore').textContent = hits; b.textContent = '💥'; active = -1; clearTimeout(popT); setTimeout(pop, 180); } else { hits = Math.max(0, hits - 1); $('whScore').textContent = hits; } }; grid.appendChild(b); return b; });
+  const start = Date.now();
+  function pop() {
+    if (ended) return;
+    cells.forEach(c => c.textContent = '');
+    let n; do { n = Math.floor(Math.random() * 9); } while (n === active);
+    active = n; cells[n].textContent = FRUITS[Math.floor(Math.random() * FRUITS.length)];
+    const life = Math.max(450, 900 - (Date.now() - start) / 25);
+    popT = setTimeout(() => { active = -1; pop(); }, life);
+  }
+  pop();
+  const tick = setInterval(() => {
+    const left = 15 - Math.floor((Date.now() - start) / 1000);
+    if ($('whTime')) $('whTime').textContent = Math.max(0, left);
+    if (left <= 0) { ended = true; clearInterval(tick); clearTimeout(popT); finishGame(g, Math.min(g.reward, hits)); $('gamePlayArea').insertAdjacentHTML('afterbegin', `<p class="muted">You hit ${hits} fruit.</p>`); }
+  }, 200);
+}
+function gameHiLo(g, area) {
+  let cur = 1 + Math.floor(Math.random() * 13), streak = 0;
+  const face = n => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }[n] || n);
+  function draw(msg) {
+    area.innerHTML = `<p style="margin-top:0;">${msg || 'Will the next card be higher or lower?'}</p>
+      <div style="text-align:center;font-size:40px;font-weight:bold;margin:6px 0;">🂠 ${face(cur)}</div>
+      <p class="muted" style="text-align:center;">Streak: ${streak} / 5 · ${streak * 3}🍹 so far</p>
+      <div style="display:flex;gap:6px;justify-content:center;"><button id="hiBtn" class="primary">⬆ Higher</button><button id="loBtn" class="primary">⬇ Lower</button><button id="cashBtn">💰 Cash out</button></div>`;
+    $('hiBtn').onclick = () => guess(1); $('loBtn').onclick = () => guess(-1);
+    $('cashBtn').onclick = () => finishGame(g, streak * 3);
+  }
+  function guess(dir) {
+    let next; do { next = 1 + Math.floor(Math.random() * 13); } while (next === cur);
+    const ok = dir > 0 ? next > cur : next < cur;
+    const was = cur; cur = next;
+    if (!ok) { finishGame(g, Math.floor(streak * 1.5)); $('gamePlayArea').insertAdjacentHTML('afterbegin', `<p class="muted">It was ${face(next)} after ${face(was)} — streak ended at ${streak}.</p>`); return; }
+    streak++;
+    if (streak >= 5) { finishGame(g, g.reward); return; }
+    draw(`✅ ${face(next)}! Keep going...`);
+  }
+  draw();
+}
+/* Fruit Dash 3D: a perspective lane runner */
+function gameRunner(g, area) {
+  area.innerHTML = `<canvas id="gc" class="gameCanvas" width="360" height="240" tabindex="0"></canvas><p class="muted" style="font-size:11px;margin:4px 0 0;">← → or A / D (or tap left / right side). Survive 20 seconds!</p>`;
+  const c = $('gc'), x = c.getContext('2d'), W = 360, H = 240, HZ = 70;
+  let lane = 1, obs = [], t0 = performance.now(), last = t0, spawn = 0.6, over = false, stripe = 0;
+  c.focus();
+  const move = d => { lane = Math.max(0, Math.min(2, lane + d)); };
+  const onKey = e => { if (over) return; if (['ArrowLeft', 'a', 'A'].includes(e.key)) { move(-1); e.preventDefault(); } if (['ArrowRight', 'd', 'D'].includes(e.key)) { move(1); e.preventDefault(); } };
+  document.addEventListener('keydown', onKey);
+  c.addEventListener('pointerdown', e => { const r = c.getBoundingClientRect(); move(e.clientX - r.left < r.width / 2 ? -1 : 1); });
+  const P = (lx, z) => { const s = 1 / (1 + z * 7); return { x: W / 2 + lx * 120 * s, y: HZ + (H - HZ) * s, s }; };
+  const COLORS = ['#ff5d73', '#ffb347', '#7bd389', '#6aa9ff', '#c29bff'];
+  function cube(lx, z, col) {
+    const p = P(lx, z), w = 70 * p.s, h = 46 * p.s, d = 18 * p.s;
+    x.fillStyle = col; x.fillRect(p.x - w / 2, p.y - h, w, h);
+    x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.moveTo(p.x - w / 2, p.y - h); x.lineTo(p.x - w / 2 + d * .6, p.y - h - d); x.lineTo(p.x + w / 2 - d * .6, p.y - h - d); x.lineTo(p.x + w / 2, p.y - h); x.fill();
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(p.x - w / 2, p.y - h * 0.25, w, h * 0.25);
+  }
+  function end(el, won) {
+    over = true; document.removeEventListener('keydown', onKey);
+    const reward = won ? g.reward : Math.round(g.reward * 0.7 * el / 20);
+    finishGame(g, reward);
+    $('gamePlayArea').insertAdjacentHTML('afterbegin', `<p class="muted">${won ? '🏆 You survived!' : '💥 Crashed'} after ${el.toFixed(1)}s.</p>`);
+  }
+  function frame(now) {
+    if (over || !document.body.contains(c)) { document.removeEventListener('keydown', onKey); return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const el = (now - t0) / 1000, speed = 0.55 + el * 0.035;
+    spawn -= dt;
+    if (spawn <= 0) {
+      spawn = Math.max(0.32, 0.85 - el * 0.028);
+      const l = Math.floor(Math.random() * 3); obs.push({ lane: l, z: 1, col: COLORS[Math.floor(Math.random() * COLORS.length)] });
+      if (el > 6 && Math.random() < 0.35) obs.push({ lane: (l + 1 + Math.floor(Math.random() * 2)) % 3, z: 1, col: COLORS[Math.floor(Math.random() * COLORS.length)] });
+    }
+    obs.forEach(o => o.z -= dt * speed);
+    for (const o of obs) if (o.z < 0.04 && o.z > -0.04 && o.lane === lane) { draw(el); end(el, false); return; }
+    obs = obs.filter(o => o.z > -0.1);
+    stripe = (stripe + dt * speed * 3) % 1;
+    draw(el);
+    if (el >= 20) { end(20, true); return; }
+    requestAnimationFrame(frame);
+  }
+  function draw(el) {
+    const sky = x.createLinearGradient(0, 0, 0, HZ); sky.addColorStop(0, '#ff8e53'); sky.addColorStop(1, '#ffd1a1');
+    x.fillStyle = sky; x.fillRect(0, 0, W, HZ);
+    x.fillStyle = '#3a2a4a'; x.fillRect(0, HZ, W, H - HZ);
+    const a = P(-1.5, 1), b = P(1.5, 1), cc = P(1.5, 0), d = P(-1.5, 0);
+    x.fillStyle = '#5b4370'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.lineTo(cc.x + 40, H); x.lineTo(d.x - 40, H); x.fill();
+    x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 2;
+    for (const lx of [-0.5, 0.5]) for (let i = 0; i < 10; i++) {
+      const z1 = (i / 10 + stripe / 10), z2 = z1 + 0.04; if (z1 > 1) continue;
+      const p1 = P(lx, 1 - z1), p2 = P(lx, Math.max(0, 1 - z2)); x.beginPath(); x.moveTo(p1.x, p1.y); x.lineTo(p2.x, p2.y); x.stroke();
+    }
+    obs.slice().sort((m, n) => n.z - m.z).forEach(o => { if (o.z >= 0) cube(o.lane - 1, o.z, o.col); });
+    const pp = P(lane - 1, 0);
+    x.font = '38px serif'; x.textAlign = 'center'; x.fillText('🍓', pp.x, H - 12);
+    x.fillStyle = '#fff'; x.font = 'bold 14px sans-serif'; x.textAlign = 'left'; x.fillText(`⏱ ${Math.min(20, el).toFixed(1)} / 20s`, 8, 18);
+  }
+  requestAnimationFrame(frame);
+}
+/* Tower Stack 3D: isometric stacking */
+function gameStack(g, area) {
+  area.innerHTML = `<canvas id="gc" class="gameCanvas" width="360" height="300" tabindex="0"></canvas><p class="muted" style="font-size:11px;margin:4px 0 0;">Click, tap or press Space to drop the block. Stack as high as you can! (3🍹 per block)</p>`;
+  const c = $('gc'), x = c.getContext('2d'), W = 360, H = 300, K = 9, LH = 11;
+  const layers = [{ x: -5, y: -5, w: 10, d: 10 }];
+  let cur = null, axis = 'x', dir = 1, over = false, last = performance.now(), cam = 0, score = 0;
+  function newBlock() {
+    const prev = layers[layers.length - 1];
+    axis = layers.length % 2 ? 'x' : 'y';
+    cur = { ...prev }; cur[axis] = prev[axis] - 13; dir = 1;
+  }
+  const iso = (px, py, lvl) => ({ sx: W / 2 + (px - py) * K, sy: H - 60 - (px + py) * K / 2 - lvl * LH + cam });
+  function box(b, lvl, hue) {
+    const p = (a, bb) => iso(a, bb, lvl), q = (a, bb) => iso(a, bb, lvl - 1);
+    const t1 = p(b.x, b.y), t2 = p(b.x + b.w, b.y), t3 = p(b.x + b.w, b.y + b.d), t4 = p(b.x, b.y + b.d);
+    const b2 = q(b.x + b.w, b.y), b3 = q(b.x + b.w, b.y + b.d), b4 = q(b.x, b.y + b.d);
+    const poly = (pts, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(pts[0].sx, pts[0].sy); pts.slice(1).forEach(pt => x.lineTo(pt.sx, pt.sy)); x.closePath(); x.fill(); };
+    poly([t2, t3, b3, b2], `hsl(${hue},70%,45%)`);
+    poly([t4, t3, b3, b4], `hsl(${hue},70%,35%)`);
+    poly([t1, t2, t3, t4], `hsl(${hue},75%,62%)`);
+  }
+  function draw() {
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2b1b3d'); bg.addColorStop(1, '#ff8e53');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    layers.forEach((b, i) => box(b, i, (i * 18) % 360));
+    if (cur) box(cur, layers.length, (layers.length * 18) % 360);
+    x.fillStyle = '#fff'; x.font = 'bold 22px sans-serif'; x.textAlign = 'center'; x.fillText(score, W / 2, 34);
+  }
+  function drop() {
+    if (over || !cur) return;
+    const prev = layers[layers.length - 1], s = axis, size = s === 'x' ? 'w' : 'd';
+    if (Math.abs(cur[s] - prev[s]) < 0.35) cur[s] = prev[s];
+    const start = Math.max(cur[s], prev[s]), end = Math.min(cur[s] + cur[size], prev[s] + prev[size]);
+    const ov = end - start;
+    if (ov <= 0.2) {
+      over = true; draw();
+      const reward = Math.min(g.reward, score * 3);
+      finishGame(g, reward);
+      $('gamePlayArea').insertAdjacentHTML('afterbegin', `<p class="muted">🏗️ Tower height: ${score} blocks.</p>`);
+      return;
+    }
+    cur[s] = start; cur[size] = ov;
+    layers.push(cur); score++;
+    if (layers.length > 9) cam = (layers.length - 9) * LH;
+    newBlock();
+  }
+  c.addEventListener('pointerdown', drop);
+  const onKey = e => { if (e.code === 'Space' && document.activeElement === c) { e.preventDefault(); drop(); } };
+  document.addEventListener('keydown', onKey);
+  c.focus();
+  newBlock();
+  function frame(now) {
+    if (over || !document.body.contains(c)) { document.removeEventListener('keydown', onKey); return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const speed = 9 + score * 0.6;
+    const prev = layers[layers.length - 1];
+    cur[axis] += dir * speed * dt;
+    if (cur[axis] > prev[axis] + 13) dir = -1;
+    if (cur[axis] < prev[axis] - 13) dir = 1;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 }
 
 /* ---------- Voice Chat (WebRTC mesh, signaling through the Realtime Database) ---------- */
@@ -3290,7 +3499,7 @@ if (profile) {
   $('setupWrap').style.display = 'none';
   enterChat();
   maybeShowWhatsNew();
-} else { localStorage.setItem('fc2_seen', '2.2'); openForm('setup'); }
+} else { localStorage.setItem('fc2_seen', '2.3'); openForm('setup'); }
 </script>
 </body>
 </html>
