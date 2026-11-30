@@ -106,6 +106,13 @@
     --win-shadow:0 0 0 1px rgba(255,255,255,.5) inset, 0 10px 40px rgba(0,20,60,.55);
   }
   body[data-theme="win7"] .titlebar { text-shadow:0 0 8px #fff, 0 0 2px #fff; }
+  body[data-theme="win7"] #chat, body[data-theme="win7"] .overlay > .win, body[data-theme="win7"] #profileForm {
+    border:7px solid rgba(150,195,240,.55); background-clip:padding-box; backdrop-filter:blur(14px) saturate(1.4);
+    box-shadow:0 0 0 1px rgba(20,50,90,.6), 0 0 0 1px rgba(255,255,255,.7) inset, 0 14px 50px rgba(0,15,45,.6);
+  }
+  body[data-theme="win7"] .titlebar { background:linear-gradient(180deg,rgba(225,240,255,.55),rgba(150,195,240,.35) 50%,rgba(120,175,235,.45)); margin:-1px -1px 0; }
+  body[data-theme="win7"] .titlebar button.tb { background:linear-gradient(rgba(255,255,255,.75),rgba(200,225,250,.55)); border-color:rgba(60,100,150,.55); color:#0b2545; }
+  body[data-theme="win7"] .titlebar button.tb:hover { background:linear-gradient(#e8f4ff,#9fd0ff); box-shadow:0 0 8px rgba(120,200,255,.9); }
   body[data-theme="win7"] button.primary { background:linear-gradient(#6bb6ff,#2a7ad8); border-color:#1e5fae; }
   body[data-theme="win11"] {
     --body-bg: linear-gradient(135deg,#b9d3f5 0%,#e2d6f7 50%,#f6d9e6 100%);
@@ -147,6 +154,28 @@
     --font:'Comic Sans MS','Segoe UI',sans-serif; --win-shadow:0 20px 50px rgba(200,80,160,.3);
   }
 
+  body[data-theme="win95"] {
+    --body-bg:#008080; --face:#c0c0c0; --face-dark:#808080; --face-light:#fff; --btn-bg:#c0c0c0; --text:#000; --muted:#555;
+    --titlebar-grad:#000080; --titlebar-text:#fff; --accent:#000080; --input-bg:#fff; --side-bg:#fff; --hover:#000080; --hover-text:#fff;
+    --font:'MS Sans Serif',Tahoma,sans-serif; --own-msg-bg:#e0e0f0; --mention-color:#000080; --radius:0px; --bw:2px; --fs:12px; --win-shadow:1px 1px 0 #000;
+  }
+  body[data-theme="win8"] {
+    --body-bg:#1e1e60; --face:#ffffff; --face-dark:#d0d0d0; --face-light:#d0d0d0; --btn-bg:#eeeeee; --text:#111; --muted:#666;
+    --titlebar-grad:#2d89ef; --titlebar-text:#fff; --accent:#2d89ef; --input-bg:#fff; --side-bg:#f2f2f2; --hover:#dcebfc; --hover-text:inherit;
+    --own-msg-bg:#e6f0fc; --mention-color:#1a5fb4; --radius:0px; --bw:1px; --fs:13px; --font:'Segoe UI',sans-serif; --win-shadow:0 0 0 1px #2d89ef;
+  }
+  body[data-theme="win8"] button.primary { background:#2d89ef; border-color:#2d89ef; }
+  img.cemoji { width:22px; height:22px; vertical-align:-6px; object-fit:contain; }
+  .msg .txt.bigEmoji img.cemoji { width:44px; height:44px; }
+  #emojiPickerPanel img { width:26px; height:26px; cursor:pointer; object-fit:contain; }
+  #emojiPickerPanel .pickHdr { width:100%; font-size:10px; color:var(--muted); font-weight:bold; margin-top:2px; }
+  #gifPickerPanel .gifGrid .ugif { position:relative; }
+  #gifPickerPanel .gifGrid .ugif .by { position:absolute; left:2px; bottom:2px; font-size:9px; background:rgba(0,0,0,.55); color:#fff; padding:0 3px; border-radius:3px; }
+  #appBar { display:none; position:fixed; top:0; left:0; right:0; height:32px; z-index:90; -webkit-app-region:drag; align-items:center; padding:0 150px 0 12px;
+    font:600 12px 'Segoe UI',system-ui,sans-serif; background:#f3f3f3; color:#1b1b1f; border-bottom:1px solid #e1e1e1; user-select:none; }
+  body.hasAppBar #appBar { display:flex; }
+  body.hasAppBar { padding-top:32px; }
+  body.hasAppBar.frameMax #appBar { background:var(--titlebar-grad); color:var(--titlebar-text); border-bottom-color:transparent; font-family:var(--font); }
   body[data-theme="roblox"] {
     --body-bg:#121416; --face:#232527; --face-dark:#393b3d; --face-light:#393b3d; --btn-bg:#393b3d; --text:#ffffff; --muted:#a8acb1;
     --titlebar-grad:#191b1d; --titlebar-text:#ffffff; --accent:#335fff; --input-bg:#191b1d; --side-bg:#1b1d1f;
@@ -431,6 +460,7 @@
 </style>
 </head>
 <body data-theme="fruity">
+<div id="appBar"><span>🍓 FruityChat V2</span></div>
 <div id="toasts"></div>
 
 <div id="dialogOverlay" class="overlay">
@@ -484,7 +514,9 @@
           <optgroup label="Classic">
             <option value="98">Windows 98</option>
             <option value="xp">Windows XP</option>
-            <option value="win7">Windows 7</option>
+            <option value="win95">Windows 95</option>
+            <option value="win7">Windows 7 Aero</option>
+            <option value="win8">Windows 8</option>
             <option value="win10">Windows 10</option>
             <option value="win11">Windows 11</option>
             <option value="aqua">Mac OS X</option>
@@ -567,7 +599,7 @@
         <option value="roblox">Roblox-style</option>
         <option value="98">Windows 98</option>
         <option value="xp">Windows XP</option>
-        <option value="win7">Windows 7</option>
+        <option value="win7">Windows 7 Aero</option>
         <option value="win10">Windows 10</option>
         <option value="win11">Windows 11</option>
         <option value="aqua">Mac OS X</option>
@@ -967,12 +999,22 @@ function shrinkImage(src, maxDim, quality) {
 
 /* ---------- Theme + size + status (device preferences) ---------- */
 const FRUGO_THEMES = ['win01', 'vista', 'me'];
-function applyTheme(t) { document.body.dataset.theme = t; localStorage.setItem('fc2_theme', t); $('themeSelect').value = t; }
+const THEME_TB = { fruity: '#ffb347', fruitydark: '#ff8e53', midnight: '#14151b', bubblegum: '#8fc9ff', matrix: '#021204', roblox: '#191b1d', '98': '#1084d0', win95: '#000080', xp: '#0058e6', win7: '#8ab8e8', win8: '#2d89ef', win10: '#1f1f1f', win11: '#f3f3f6', aqua: '#d2d2d2', arcade: '#00fff2', vapor: '#01cdfe', win01: '#000000', vista: '#4c8bd4', me: '#2fa876' };
+let frameMax = false;
+function syncAppBar() {
+  if (!window.fcDesktop || !window.fcDesktop.setTitleBar) return;
+  document.body.classList.toggle('frameMax', frameMax);
+  if (frameMax) {
+    const sym = getComputedStyle(document.body).getPropertyValue('--titlebar-text').trim() || '#ffffff';
+    window.fcDesktop.setTitleBar(THEME_TB[document.body.dataset.theme] || '#ff8e53', /^#[0-9a-f]{3,8}$/i.test(sym) ? sym : '#ffffff');
+  } else window.fcDesktop.setTitleBar('#f3f3f3', '#1b1b1f');
+}
+function applyTheme(t) { document.body.dataset.theme = t; localStorage.setItem('fc2_theme', t); $('themeSelect').value = t; syncAppBar(); }
 const SIZES = { compact: [640, 440], default: [920, 600], large: [1180, 760] };
 function applySize(s) {
   const chat = $('chat');
   document.body.classList.toggle('fullsize', s === 'full');
-  if (s === 'full') { chat.style.width = '100vw'; chat.style.height = '100vh'; }
+  if (s === 'full') { chat.style.width = '100vw'; chat.style.height = document.body.classList.contains('hasAppBar') ? 'calc(100vh - 32px)' : '100vh'; }
   else { const [w, h] = SIZES[s] || SIZES.default; chat.style.width = w + 'px'; chat.style.height = h + 'px'; }
   localStorage.setItem('fc2_size', s); $('sizeSelect').value = s;
 }
@@ -1004,13 +1046,43 @@ function desktopNotify(title, body, convId) {
 }
 let statusMode = localStorage.getItem('fc2_status') || 'auto';
 $('statusSelect').value = statusMode;
-function effectiveStatus() { if (statusMode === 'auto') return document.hidden ? 'away' : 'online'; return statusMode; }
+/* Each open tab / app window is its own "connection". You show as Online if ANY of them is active,
+   so having the app in the background while you use the website (or the other way round) keeps you green. */
+const CONN_ID = Math.random().toString(36).slice(2, 10);
+let lastInput = Date.now(), lastPushed = '';
+const IDLE_MS = 5 * 60 * 1000;
+['mousemove', 'mousedown', 'keydown', 'touchstart', 'wheel'].forEach(ev => document.addEventListener(ev, () => {
+  const wasIdle = Date.now() - lastInput > IDLE_MS; lastInput = Date.now();
+  if (wasIdle || lastPushed === 'away') pushPresenceStatus();
+}, { passive: true }));
+window.addEventListener('focus', () => pushPresenceStatus());
+window.addEventListener('blur', () => setTimeout(pushPresenceStatus, 50));
+function effectiveStatus() {
+  if (statusMode !== 'auto') return statusMode;
+  if (document.hidden || !document.hasFocus() || Date.now() - lastInput > IDLE_MS) return 'away';
+  return 'online';
+}
 function pushPresenceStatus() {
   if (!profile || !chatStarted) return;
-  const r = ref('presence/' + uid);
-  if (statusMode === 'offline') { r.remove(); return; }
-  r.set({ name: profile.name, ts: TS, status: effectiveStatus() });
+  const r = ref('presence/' + uid + '/conns/' + CONN_ID);
+  if (statusMode === 'offline') { r.remove(); lastPushed = 'offline'; return; }
+  const st = effectiveStatus();
+  r.set({ status: st, ts: TS, kind: IS_APP ? 'app' : (/Mobi|Android|iPad|iPhone/.test(navigator.userAgent) ? 'phone' : 'web') });
   r.onDisconnect().remove();
+  lastPushed = st;
+}
+function normalizePresence(raw) {
+  const out = {};
+  Object.keys(raw || {}).forEach(id => {
+    const v = raw[id] || {};
+    if (v.conns) {
+      const list = Object.values(v.conns).filter(c => c && c.status);
+      if (!list.length) return;
+      const sts = list.map(c => c.status);
+      out[id] = { status: sts.includes('dnd') ? 'dnd' : sts.includes('online') ? 'online' : 'away', kinds: [...new Set(list.map(c => c.kind))] };
+    } else if (v.status) out[id] = { status: v.status };
+  });
+  return out;
 }
 document.addEventListener('visibilitychange', () => { pushPresenceStatus(); if (!document.hidden) updateTitle(); });
 let isConnected = false, everConnected = false, lastConnectedAt = 0;
@@ -1333,7 +1405,8 @@ function enterChat() {
   ref('profiles/' + uid).once('value').then(s => { if (!s.exists() && profile) ref('profiles/' + uid).set(profile); });
 
   ref('profiles').on('value', snap => { profilesCache = snap.val() || {}; renderOnline(); renderDMList(); renderServers(); renderPings(); rerenderNames(); if (isDmView(currentView)) $('chatHeaderText').textContent = '@ ' + displayNameOf(profilesCache[currentView]); });
-  ref('presence').on('value', snap => { presenceData = snap.val() || {}; renderOnline(); if ($('dirOverlay').style.display === 'flex') renderDirectory(); });
+  ref('presence/' + uid).update({ status: null, name: null, ts: null });
+  ref('presence').on('value', snap => { presenceData = normalizePresence(snap.val()); renderOnline(); if ($('dirOverlay').style.display === 'flex') renderDirectory(); });
 
   ref('dmIndex/' + uid).on('value', snap => {
     dmPartners = snap.val() || {};
@@ -1630,6 +1703,7 @@ function formatMessage(raw) {
   t = t.replace(/~~(.+?)~~/g, '<s>$1</s>');
   t = t.replace(/\|\|(.+?)\|\|/g, '<span class="spoiler" title="Click to reveal">$1</span>');
   t = t.replace(/(^|\s)@([A-Za-z0-9_.\-]+)/g, '$1<span class="mention">@$2</span>');
+  t = t.replace(/:([a-z0-9_]{2,24}):/g, (m, n) => emojiImgHtml(n) || m);
   t = t.replace(/\u0000(\d+)\u0000/g, (_, i) => `<a href="${links[i]}" target="_blank" rel="noopener noreferrer">${links[i]}</a>`);
   t = t.replace(/\n/g, '<br>');
   return t;
@@ -1764,13 +1838,14 @@ function updateMessage(m, key) {
   if (!row || !m) return;
   const old = row._msg || {};
   row._msg = m;
-  if (old.text === m.text && !!old.edited === !!m.edited) return;
+  if (old.text === m.text && !!old.edited === !!m.edited && !m._force) return;
   const p = profilesCache[m.uid] || { name: 'Unknown' };
   if (!row.querySelector('.editBox')) row.querySelector('.txt').innerHTML = msgTextHtml(m, p);
   row.querySelector('.edited').textContent = m.edited ? '(edited)' : '';
 }
 function msgTextHtml(m, p) {
   if (m.poll) return '📊 <b>' + escapeHtml(m.text) + '</b>';
+  if (/^(\s*:[a-z0-9_]{2,24}:\s*){1,3}$/.test(m.text || '') && (m.text.match(/:([a-z0-9_]{2,24}):/g) || []).every(x => customEmojis[x.slice(1, -1)])) return '<span class="bigEmoji">' + formatMessage(m.text).replace(/class="cemoji"/g, 'class="cemoji" style="width:44px;height:44px;"') + '</span>';
   return m.action ? '* ' + escapeHtml(displayNameOf(p)) + ' ' + formatMessage(m.text) : formatMessage(m.text);
 }
 function renderPoll(box, opts, votes, votesRef) {
@@ -2069,6 +2144,30 @@ const EMOJI_LIST = [
 const FACE_EMOTICONS = [
   { e: ':)', n: 'smile' }, { e: ':(', n: 'frown' }, { e: '>:(', n: 'angry' }, { e: '<:(', n: 'really sad' }
 ];
+let customEmojis = {};
+ref('customEmojis').on('value', snap => { customEmojis = snap.val() || {}; if (chatStarted) document.querySelectorAll('#messages .msg').forEach(row => { if (row._msg) updateMessage({ ...row._msg, _force: Date.now() }, row.dataset.key); }); });
+async function addCustomEmoji() {
+  const pick = document.createElement('input'); pick.type = 'file'; pick.accept = 'image/*';
+  pick.onchange = async () => {
+    const f = pick.files[0]; if (!f) return;
+    let name = await uiPrompt('Name your emoji (letters, numbers and _ only). People type :name: to use it.', 'e.g. happy_strawberry', 'New custom emoji');
+    if (!name) return;
+    name = name.trim().toLowerCase().replace(/^:|:$/g, '');
+    if (!/^[a-z0-9_]{2,24}$/.test(name)) { uiAlert('Names must be 2-24 letters, numbers or _.'); return; }
+    if (customEmojis[name]) { uiAlert(`:${name}: already exists — pick another name.`); return; }
+    if (Object.values(customEmojis).filter(e => e.by === uid).length >= 20 && !isAdmin()) { uiAlert('You can add up to 20 emojis.'); return; }
+    const src = await fileToDataUrl(f);
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const sc = Math.min(64 / img.width, 64 / img.height), w = img.width * sc, h = img.height * sc;
+    c.getContext('2d').drawImage(img, (64 - w) / 2, (64 - h) / 2, w, h);
+    await ref('customEmojis/' + name).set({ img: c.toDataURL('image/png'), by: uid, ts: TS });
+    toast(`Added :${name}: 🎉`, 'good');
+    insertEmoji(':' + name + ':', null);
+  };
+  pick.click();
+}
+function emojiImgHtml(name) { const e = customEmojis[name]; return e && /^data:image\/png/.test(e.img) ? `<img class="cemoji" src="${e.img}" alt=":${name}:" title=":${name}:">` : null; }
 let emojiPickerOpen = false;
 function hideEmojiPicker() { $('emojiPickerPanel').style.display = 'none'; emojiPickerOpen = false; }
 function showEmojiPicker(query) {
@@ -2077,7 +2176,20 @@ function showEmojiPicker(query) {
   const matches = EMOJI_LIST.filter(x => x.n.includes(q)).slice(0, 80);
   const panel = $('emojiPickerPanel');
   panel.innerHTML = '';
-  if (!faceMatches.length && !matches.length) { hideEmojiPicker(); return; }
+  const customMatches = Object.keys(customEmojis).filter(n => n.includes(q)).sort().slice(0, 60);
+  if (!faceMatches.length && !matches.length && !customMatches.length && q) { hideEmojiPicker(); return; }
+  if (customMatches.length || !q) {
+    const h = document.createElement('div'); h.className = 'pickHdr'; h.textContent = 'FRUITYCHAT EMOJIS (right-click to remove yours)'; panel.appendChild(h);
+    customMatches.forEach(n => {
+      const im = document.createElement('img'); im.src = customEmojis[n].img; im.title = ':' + n + ':';
+      im.onclick = () => insertEmoji(':' + n + ':', query);
+      im.oncontextmenu = async e => { e.preventDefault(); if ((customEmojis[n].by === uid || isAdmin()) && await uiConfirm(`Delete :${n}:?`, 'Custom emoji', true)) { ref('customEmojis/' + n).remove(); hideEmojiPicker(); } };
+      panel.appendChild(im);
+    });
+    const add = document.createElement('button'); add.textContent = '➕ Add emoji'; add.style.fontSize = '11px'; add.onclick = e => { e.stopPropagation(); hideEmojiPicker(); addCustomEmoji(); };
+    panel.appendChild(add);
+    const h2 = document.createElement('div'); h2.className = 'pickHdr'; h2.textContent = 'EMOJIS'; panel.appendChild(h2);
+  }
   faceMatches.forEach(f => { const s = document.createElement('span'); s.className = 'faceEmoticon'; s.textContent = f.e; s.title = f.n; s.onclick = () => insertEmoji(f.e, query); panel.appendChild(s); });
   matches.forEach(x => { const s = document.createElement('span'); s.textContent = x.e; s.title = x.n; s.onclick = () => insertEmoji(x.e, query); panel.appendChild(s); });
   panel.style.display = 'flex';
@@ -2098,11 +2210,11 @@ function insertEmoji(emoji, query) {
 function checkColonTrigger() {
   const input = $('msgInput');
   const val = input.value.slice(0, input.selectionStart);
-  const m = val.match(/(?:^|\s):([a-zA-Z0-9 ]{1,20})$/);
-  if (m) showEmojiPicker(m[1]); else if (emojiPickerOpen && !/:$/.test(val)) hideEmojiPicker();
+  const m = val.match(/(?:^|\s):([a-zA-Z0-9_]{1,24})$/);
+  if (m) showEmojiPicker(m[1]); else hideEmojiPicker();
 }
 $('emojiBtn').onclick = () => { if (emojiPickerOpen) hideEmojiPicker(); else showEmojiPicker(''); };
-document.addEventListener('click', e => { if (!e.target.closest('#emojiPickerPanel') && !e.target.closest('#emojiBtn')) hideEmojiPicker(); });
+document.addEventListener('click', e => { if (!e.target.closest('#emojiPickerPanel') && !e.target.closest('#emojiBtn') && !e.target.closest('#dialogOverlay')) hideEmojiPicker(); });
 
 /* ---------- Attachments ---------- */
 function openImageLightbox(url) { $('imgLightboxImg').src = url; $('imgLightboxOverlay').style.display = 'flex'; }
@@ -2263,7 +2375,7 @@ const GIPHY_API_KEY = 'lQQsUCGi3RfHk9M469uK7gVsnzxm9n88';
 let gifTab = 'trending';
 $('gifBtn').onclick = () => { const p = $('gifPickerPanel'); if (p.style.display === 'block') { p.style.display = 'none'; } else { p.style.display = 'block'; renderGifPanel(); } };
 $('gifPickerPanel').onclick = e => e.stopPropagation();
-document.addEventListener('click', e => { if (!e.target.closest('#gifPickerPanel') && !e.target.closest('#gifBtn')) $('gifPickerPanel').style.display = 'none'; });
+document.addEventListener('click', e => { if (!e.target.closest('#gifPickerPanel') && !e.target.closest('#gifBtn') && !e.target.closest('#dialogOverlay')) $('gifPickerPanel').style.display = 'none'; });
 function renderGifPanel() {
   const panel = $('gifPickerPanel');
   panel.innerHTML = `
@@ -2272,15 +2384,18 @@ function renderGifPanel() {
       <button class="tab${gifTab === 'trending' ? ' active' : ''}" id="gifTabTrend">🔥 Trending</button>
       <button class="tab${gifTab === 'search' ? ' active' : ''}" id="gifTabSearch">Search</button>
       <button class="tab${gifTab === 'fav' ? ' active' : ''}" id="gifTabFav">⭐ Favorites</button>
+      <button class="tab${gifTab === 'up' ? ' active' : ''}" id="gifTabUp">📤 Uploaded</button>
     </div>
     <div class="gifGrid" id="gifGrid"></div>
     <div class="muted" style="font-size:10px;margin-top:4px;">Click to send · right-click to ⭐ favorite</div>`;
   $('gifTabTrend').onclick = () => { gifTab = 'trending'; renderGifPanel(); };
   $('gifTabSearch').onclick = () => { gifTab = 'search'; renderGifPanel(); $('gifSearchInput').focus(); };
   $('gifTabFav').onclick = () => { gifTab = 'fav'; renderGifPanel(); };
+  $('gifTabUp').onclick = () => { gifTab = 'up'; renderGifPanel(); };
   const input = $('gifSearchInput');
-  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); gifTab = 'search'; document.querySelectorAll('#gifPickerPanel .tab').forEach(t => t.classList.toggle('active', t.id === 'gifTabSearch')); searchGifs(input.value); } };
+  input.onkeydown = e => { if (e.key === 'Enter' && gifTab === 'up') { e.preventDefault(); loadUploadedGifs(); return; } if (e.key === 'Enter') { e.preventDefault(); gifTab = 'search'; document.querySelectorAll('#gifPickerPanel .tab').forEach(t => t.classList.toggle('active', t.id === 'gifTabSearch')); searchGifs(input.value); } };
   if (gifTab === 'fav') loadFavoriteGifs();
+  else if (gifTab === 'up') loadUploadedGifs();
   else if (gifTab === 'trending') searchGifs(null);
   else input.focus();
 }
@@ -2305,6 +2420,55 @@ async function searchGifs(query) {
     });
     if (!data.data || !data.data.length) grid.innerHTML = '<div class="muted" style="padding:8px;">No results.</div>';
   } catch (e) { grid.innerHTML = `<div style="padding:8px;color:#c00;">Search failed: ${escapeHtml(e.message)}</div>`; }
+}
+async function uploadGif() {
+  const pick = document.createElement('input'); pick.type = 'file'; pick.accept = 'image/gif,image/webp,image/png,image/jpeg';
+  pick.onchange = async () => {
+    const f = pick.files[0]; if (!f) return;
+    if (f.size > 8 * 1024 * 1024) { uiAlert('GIFs can be up to 8MB.'); return; }
+    let name = await uiPrompt('Give your GIF a name so people can find it:', 'e.g. dancing banana', 'Upload GIF');
+    if (name === null) return;
+    name = (name || f.name.replace(/\.[^.]+$/, '')).trim().slice(0, 40);
+    toast('Uploading GIF...');
+    try {
+      const entry = { name, by: uid, ts: TS, type: f.type || 'image/gif', size: f.size };
+      if (f.size < 700 * 1024) entry.url = await fileToDataUrl(f);
+      else entry.db = (await uploadToDb(f, pct => setStatus(`Uploading GIF... ${pct}%`, false))).db;
+      setStatus('', false);
+      await ref('userGifs').push(entry);
+      toast('📤 GIF uploaded for everyone!', 'good');
+      gifTab = 'up'; $('gifPickerPanel').style.display = 'block'; renderGifPanel();
+    } catch (e) { setStatus('', false); uiAlert('Upload failed: ' + e.message); }
+  };
+  pick.click();
+}
+async function loadUploadedGifs() {
+  const grid = $('gifGrid'); if (!grid) return;
+  grid.innerHTML = '<div class="muted" style="padding:8px;grid-column:1/-1;">Loading...</div>';
+  const snap = await ref('userGifs').limitToLast(45).once('value');
+  const all = snap.val() || {};
+  const q = (($('gifSearchInput') || {}).value || '').trim().toLowerCase();
+  grid.innerHTML = '';
+  const up = document.createElement('button'); up.className = 'primary'; up.textContent = '📤 Upload a GIF'; up.style.gridColumn = '1/-1';
+  up.onclick = uploadGif; grid.appendChild(up);
+  Object.keys(all).reverse().filter(k => !q || (all[k].name || '').toLowerCase().includes(q)).forEach(k => {
+    const g = all[k];
+    const wrap = document.createElement('div'); wrap.className = 'ugif';
+    const img = document.createElement('img'); img.title = (g.name || 'gif') + ' — click to send' + ((g.by === uid || isAdmin()) ? ', right-click to delete' : '');
+    if (g.url) img.src = g.url; else if (g.db) loadDbFile(g.db).then(u => img.src = u).catch(() => wrap.remove());
+    img.onclick = () => sendGifAttachment(g.url ? { url: g.url, type: g.type || 'image/gif', name: g.name } : { db: g.db, type: g.type || 'image/gif', name: g.name, size: g.size });
+    img.oncontextmenu = async e => { e.preventDefault(); if ((g.by === uid || isAdmin()) && await uiConfirm(`Delete "${g.name}" for everyone?`, 'Uploaded GIF', true)) { ref('userGifs/' + k).remove(); if (g.db) ref('files/' + g.db).remove(); wrap.remove(); } };
+    const by = document.createElement('span'); by.className = 'by'; by.textContent = displayNameOf(profilesCache[g.by]);
+    wrap.appendChild(img); wrap.appendChild(by); grid.appendChild(wrap);
+  });
+  if (grid.children.length === 1) grid.insertAdjacentHTML('beforeend', '<div class="muted" style="padding:8px;grid-column:1/-1;">No uploaded GIFs yet — be the first!</div>');
+}
+function sendGifAttachment(attachment) {
+  $('gifPickerPanel').style.display = 'none';
+  const payload = { uid, text: '', ts: TS, mentions: [], attachment };
+  if (replyContext) { payload.replyTo = { ...replyContext }; if (replyContext.uid !== uid) payload.mentions.push(replyContext.uid); replyContext = null; $('replyBar').style.display = 'none'; }
+  getConvoRef(currentView).push(payload);
+  registerMessageSent();
 }
 function sendGif(url) {
   $('gifPickerPanel').style.display = 'none';
@@ -2519,6 +2683,12 @@ if (IS_APP) {
     });
   }
 }
+if (desk && desk.setTitleBar) {
+  document.body.classList.add('hasAppBar');
+  applySize(localStorage.getItem('fc2_size') || 'full');
+  desk.onFrame(st => { frameMax = !!st.maximized; syncAppBar(); });
+  desk.getFrame().then(st => { frameMax = !!st.maximized; syncAppBar(); }).catch(() => syncAppBar());
+}
 if (desk) {
   desk.onOpen(tag => { if (tag && chatStarted) switchView(tag); });
   $('desktopRow').style.display = 'block';
@@ -2530,10 +2700,10 @@ if (desk) {
 }
 
 /* ---------- What's new (shown once per version) ---------- */
-const WHATS_NEW = '🎮 4 new Frugo games — including 2 in 3D: Fruit Dash 3D and Tower Stack 3D\n📱 Install FruityChat on Android & iPad (⬇️ button)\n🟩 New Roblox-style theme\n⬆️ The desktop app now updates itself (app 2.2 and newer)\n🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
+const WHATS_NEW = '😀 Custom emojis — add your own in the 😀 picker, use them with :name:\n📤 Upload your own GIFs for everyone (🎞️ → Uploaded)\n🪟 Windows 7 Aero glass is back + Windows 95 and Windows 8 styles\n🟢 Online status works across the app, website and phone at the same time\n🖥️ App title bar matches your style when maximized (app 2.3)\n🎮 4 new Frugo games — including 2 in 3D: Fruit Dash 3D and Tower Stack 3D\n📱 Install FruityChat on Android & iPad (⬇️ button)\n🟩 New Roblox-style theme\n⬆️ The desktop app now updates itself (app 2.2 and newer)\n🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
 function maybeShowWhatsNew() {
-  if (localStorage.getItem('fc2_seen') === '2.3') return;
-  localStorage.setItem('fc2_seen', '2.3');
+  if (localStorage.getItem('fc2_seen') === '2.4') return;
+  localStorage.setItem('fc2_seen', '2.4');
   if (!localStorage.getItem('fc2_drafts') && !profile) return;
   setTimeout(() => uiDialog({ title: "What's new in FruityChat ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false }), 1200);
 }
@@ -2577,7 +2747,7 @@ $('devConsoleBtn').onclick = () => {
   const grid = $('devGrid'); grid.innerHTML = '';
   DEV_ACTIONS.forEach(([label, fn]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { try { fn(); } catch (e) { devLog('Error: ' + e.message); } }; grid.appendChild(b); });
   $('devLog').textContent = '';
-  devLog(`FruityChat web 2.3 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
+  devLog(`FruityChat web 2.4 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
   $('devOverlay').style.display = 'flex';
 };
 $('closeDev').onclick = () => $('devOverlay').style.display = 'none';
@@ -3444,7 +3614,8 @@ function showProfile(id) {
   $('pThinking').textContent = p.thinking ? '💭 ' + p.thinking : '';
   const st = statsCache[id] || {};
   const status = presenceData[id] ? ((presenceData[id] || {}).status || 'online') : 'offline';
-  const statusLabel = { online: '🟢 Online', away: '🟡 Away', dnd: '🔴 Do Not Disturb', offline: '⚫ Offline' }[status];
+  const kinds = (presenceData[id] || {}).kinds || [];
+  const statusLabel = { online: '🟢 Online', away: '🟡 Away', dnd: '🔴 Do Not Disturb', offline: '⚫ Offline' }[status] + (kinds.length ? ' · ' + kinds.map(k => ({ app: '🖥️ app', web: '🌐 web', phone: '📱 phone' }[k] || k)).join(' + ') : '');
   $('pStats').innerHTML = `<span>${statusLabel}</span><span>⭐ Lv.${st.level || 0}</span><span>💬 ${st.msgCount || 0} msgs</span>`;
   $('pBio').textContent = p.bio || '(no bio)';
   $('dmFromProfileBtn').style.display = id === uid ? 'none' : 'block';
@@ -3499,7 +3670,7 @@ if (profile) {
   $('setupWrap').style.display = 'none';
   enterChat();
   maybeShowWhatsNew();
-} else { localStorage.setItem('fc2_seen', '2.3'); openForm('setup'); }
+} else { localStorage.setItem('fc2_seen', '2.4'); openForm('setup'); }
 </script>
 </body>
 </html>
