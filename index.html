@@ -505,6 +505,7 @@
         <label style="margin-top:0;">🖥️ Desktop App <span class="muted" id="desktopVer" style="font-weight:normal;"></span></label>
         <label class="checkRow"><input type="checkbox" id="startupToggle"> Start FruityChat when Windows starts</label>
         <label class="checkRow"><input type="checkbox" id="trayToggle"> Keep running in the tray when I close the window</label>
+        <label class="checkRow" id="autoUpdateRow" style="display:none;"><input type="checkbox" id="autoUpdateToggle"> Update the app automatically</label>
       </div>
       <div class="divider">
         <button type="button" id="devConsoleBtn" style="width:100%;">🛠️ Dev Console</button>
@@ -822,14 +823,32 @@ const ROOT = 'fcv2/';
 const OWNER_NAMES = ['Carterplays6', 'MEPHONE4S'];
 const SITE_URL = 'https://carterplaysnew.github.io/Fruitychat-V2/';
 const EXE_URL = 'https://github.com/CarterplaysNEW/Fruitychat-V2/releases/latest/download/FruityChatV2.exe';
-const exeUrlFor = tag => `https://github.com/CarterplaysNEW/Fruitychat-V2/releases/download/${tag}/FruityChatV2.exe`;
+const exeUrlFor = ver => ver.url || `https://github.com/CarterplaysNEW/Fruitychat-V2/releases/download/${ver.tag}/FruityChatV2.exe`;
 const IS_APP = /FruityChatApp/.test(navigator.userAgent);
-const APP_VERSION = '2.1.0';           // newest desktop app
+let APP_VERSION = '2.2.0';             // fallback; the real newest version is read from GitHub Releases
 const RELEASES = 'https://github.com/CarterplaysNEW/Fruitychat-V2/releases';
-const VERSIONS = [
-  { v: '2.1.0', tag: 'v2.1.0', date: 'Nov 30, 2026', notes: 'Working notifications, taskbar badge, start with Windows, videos & files, polls, pins, search, Dev Console, 6 new styles.' },
-  { v: '2.0.0', tag: 'V2.0.0', date: 'Nov 29, 2026', notes: 'First FruityChat V2 app.', old: true }
+const RELEASES_API = 'https://api.github.com/repos/CarterplaysNEW/Fruitychat-V2/releases';
+let VERSIONS = [   // fallback list if GitHub can't be reached
+  { v: '2.1.0', tag: 'V2.1.0', date: 'Nov 30, 2026', notes: 'Working notifications, taskbar badge, start with Windows, videos & files, polls, pins, search, Dev Console, 6 new styles.' },
+  { v: '2.0.0', tag: 'V2.0.0', date: 'Nov 29, 2026', notes: 'First FruityChat V2 app.' }
 ];
+async function loadReleases() {
+  try {
+    const cached = JSON.parse(sessionStorage.getItem('fc2_releases') || 'null');
+    let list = cached && Date.now() - cached.t < 10 * 60000 ? cached.list : null;
+    if (!list) {
+      const res = await fetch(RELEASES_API + '?per_page=30');
+      if (!res.ok) throw new Error('GitHub ' + res.status);
+      list = (await res.json()).filter(r => !r.draft && !r.prerelease).map(r => {
+        const asset = (r.assets || []).find(a => /\.exe$/i.test(a.name));
+        return { v: String(r.tag_name).replace(/^v/i, ''), tag: r.tag_name, date: new Date(r.published_at).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }), notes: (r.body || r.name || '').trim().slice(0, 300), url: asset && asset.browser_download_url, size: asset && asset.size };
+      }).filter(r => r.url).sort((a, b) => cmpVer(b.v, a.v));
+      sessionStorage.setItem('fc2_releases', JSON.stringify({ t: Date.now(), list }));
+    }
+    if (list.length) { VERSIONS = list; APP_VERSION = list[0].v; }
+  } catch (e) { /* keep the fallback list */ }
+  return VERSIONS;
+}
 const USE_STORAGE = false;             // Firebase Storage needs the paid plan, so files go in the database instead
 const desk = window.fcDesktop || null; // only exists inside the 2.1+ desktop app
 
@@ -2414,56 +2433,78 @@ $('msgInput').onkeydown = e => {
 
 /* ---------- Download app ---------- */
 function cmpVer(a, b) { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; }
-function openDownloads(showOld) {
+async function openDownloads(showOld) {
+  $('downloadBody').innerHTML = '<p class="muted">Loading versions...</p>';
+  $('downloadOverlay').style.display = 'flex';
+  await loadReleases();
   const latest = VERSIONS[0];
   const body = $('downloadBody');
   const mineV = desk ? desk.version : (IS_APP ? '2.0.0' : null);
   body.innerHTML = `
     <p style="margin-top:0;">The FruityChat desktop app opens straight into FruityChat in its own window, with desktop notifications, a taskbar badge, tray icon and screen sharing.</p>
     ${mineV ? `<p class="muted" style="font-size:11px;">You're using app version ${escapeHtml(mineV)}.</p>` : ''}
-    <div class="verRow"><div><b>Version ${latest.v}</b> <small class="muted">· newest · ${latest.date}</small><div class="vnotes">${escapeHtml(latest.notes)}</div></div>
-      <button class="primary" data-tag="${latest.tag}">⬇️ Download</button></div>
+    <div class="verRow"><div><b>Version ${latest.v}</b> <small class="muted">· newest · ${latest.date}</small><div class="vnotes">${escapeHtml(latest.notes)}</div>${latest.size ? `<div class="vnotes">${fmtSize(latest.size)}</div>` : ''}</div>
+      <button class="primary" data-i="0">⬇️ Download</button></div>
+    ${desk && desk.autoUpdate ? '<p class="muted" style="font-size:10.5px;">Your app updates itself — no need to download again.</p>' : ''}
     <p class="muted" style="font-size:10.5px;">Log in on the app with your recovery code (Settings → Your Recovery Code). If Windows says "unrecognized app", click More info → Run anyway.</p>
     <a href="#" id="showOlderLink" style="font-size:11px;color:var(--accent);">${showOld ? 'Hide older versions' : 'Show more...'}</a>
     <div id="olderVersions" style="display:${showOld ? 'block' : 'none'};"></div>`;
   const older = $('olderVersions');
-  VERSIONS.slice(1).forEach(ver => {
+  VERSIONS.slice(1).forEach((ver, k) => {
     const row = document.createElement('div'); row.className = 'verRow';
-    row.innerHTML = `<div><b>Version ${ver.v}</b> <small class="muted">· ${ver.date}</small><div class="vnotes">${escapeHtml(ver.notes)}</div><div class="warnNote">⚠️ Old version — no longer updated. Some features (like notifications) won't work.</div></div><button data-tag="${ver.tag}">⬇️</button>`;
+    row.innerHTML = `<div><b>Version ${escapeHtml(ver.v)}</b> <small class="muted">· ${escapeHtml(ver.date)}</small><div class="vnotes">${escapeHtml(ver.notes)}</div><div class="warnNote">⚠️ Old version — no longer updated, and some features (like notifications${cmpVer(ver.v, '2.2.0') < 0 ? ' or auto-update' : ''}) may not work.</div></div><button data-i="${k + 1}">⬇️</button>`;
     older.appendChild(row);
   });
-  body.querySelectorAll('button[data-tag]').forEach(b => b.onclick = () => { window.open(exeUrlFor(b.dataset.tag), '_blank'); toast('Download started ⬇️', 'good'); });
+  if (VERSIONS.length < 2) older.innerHTML = '<p class="muted" style="font-size:11px;">No older versions.</p>';
+  body.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { window.open(exeUrlFor(VERSIONS[+b.dataset.i]), '_blank'); toast('Download started ⬇️', 'good'); });
   $('showOlderLink').onclick = e => { e.preventDefault(); openDownloads(!showOld); };
-  $('downloadOverlay').style.display = 'flex';
 }
 $('downloadAppBtn').onclick = () => openDownloads(false);
 $('closeDownload').onclick = () => $('downloadOverlay').style.display = 'none';
+function showUpdateBar(html, btnText, onBtn) {
+  const bar = $('updateBar');
+  if (!html) { bar.style.display = 'none'; return; }
+  bar.innerHTML = html + (btnText ? ` <button id="updateNowBtn">${btnText}</button>` : '') + ' <button id="updateHideBtn" title="Hide">✕</button>';
+  bar.style.display = 'block';
+  if (btnText) $('updateNowBtn').onclick = onBtn;
+  $('updateHideBtn').onclick = () => bar.style.display = 'none';
+}
+function renderAppUpdate(st) {
+  if (!st) return;
+  if (st.status === 'downloading') showUpdateBar(`⬇️ Downloading FruityChat ${escapeHtml(st.version)}... ${st.pct || 0}%`);
+  else if (st.status === 'ready') showUpdateBar(`🎉 FruityChat ${escapeHtml(st.version)} is ready!`, 'Restart to update', () => desk.installUpdate());
+  else if (st.status === 'installing') showUpdateBar('Updating... FruityChat will reopen in a few seconds.');
+}
 if (IS_APP) {
   $('downloadAppBtn').style.display = 'none';
-  const mineV = desk ? desk.version : '2.0.0';
-  if (cmpVer(mineV, APP_VERSION) < 0) {
-    const bar = $('updateBar');
-    bar.innerHTML = `🎉 FruityChat app ${APP_VERSION} is out (you have ${escapeHtml(mineV)}) — it fixes notifications! <button id="updateNowBtn">Download</button>`;
-    bar.style.display = 'block';
-    $('updateNowBtn').onclick = () => openDownloads(false);
+  if (desk && desk.autoUpdate) {
+    desk.onUpdate(renderAppUpdate);
+    desk.getUpdate().then(renderAppUpdate).catch(() => {});
+  } else {
+    // 2.0 / 2.1 apps can't update themselves — tell them about the new one
+    loadReleases().then(() => {
+      const mineV = desk ? desk.version : '2.0.0';
+      if (cmpVer(mineV, APP_VERSION) < 0) showUpdateBar(`🎉 FruityChat app ${escapeHtml(APP_VERSION)} is out (you have ${escapeHtml(mineV)}) — from now on it updates itself!`, 'Download', () => openDownloads(false));
+    });
   }
 }
 if (desk) {
   desk.onOpen(tag => { if (tag && chatStarted) switchView(tag); });
   $('desktopRow').style.display = 'block';
   $('desktopVer').textContent = 'v' + desk.version;
-  desk.getSettings().then(st => { $('startupToggle').checked = !!st.startWithWindows; $('trayToggle').checked = st.closeToTray !== false; }).catch(() => {});
+  desk.getSettings().then(st => { $('startupToggle').checked = !!st.startWithWindows; $('trayToggle').checked = st.closeToTray !== false; $('autoUpdateToggle').checked = st.autoUpdate !== false; }).catch(() => {});
+  if (desk.autoUpdate) { $('autoUpdateRow').style.display = ''; $('autoUpdateToggle').onchange = e => desk.setSetting('autoUpdate', e.target.checked); }
   $('startupToggle').onchange = e => desk.setSetting('startWithWindows', e.target.checked).then(() => toast(e.target.checked ? 'FruityChat will start with Windows' : 'Won\'t start with Windows', 'good'));
   $('trayToggle').onchange = e => desk.setSetting('closeToTray', e.target.checked);
 }
 
 /* ---------- What's new (shown once per version) ---------- */
-const WHATS_NEW = '🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
+const WHATS_NEW = '⬆️ The desktop app now updates itself (app 2.2 and newer)\n🎬 Videos & files work now (up to 25MB, 50MB with Frugo)\n🔔 Desktop notifications fixed in the new app\n📊 Polls: /poll Question | A | B\n📌 Pin messages  ·  🔍 Search a chat\n🎨 6 new styles: Windows 7, Windows 11, Mac OS X, Midnight, Matrix, Bubblegum\n🛠️ Dev Console in Settings\n🟢 Online status reconnects properly';
 function maybeShowWhatsNew() {
-  if (localStorage.getItem('fc2_seen') === '2.1') return;
-  localStorage.setItem('fc2_seen', '2.1');
+  if (localStorage.getItem('fc2_seen') === '2.2') return;
+  localStorage.setItem('fc2_seen', '2.2');
   if (!localStorage.getItem('fc2_drafts') && !profile) return;
-  setTimeout(() => uiDialog({ title: "What's new in FruityChat 2.1 ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false }), 1200);
+  setTimeout(() => uiDialog({ title: "What's new in FruityChat ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false }), 1200);
 }
 
 /* ---------- Dev Console ---------- */
@@ -2490,16 +2531,22 @@ const DEV_ACTIONS = [
   }],
   ['📳 Flash taskbar', () => { if (desk) { desk.flash(true); devLog('Flashing taskbar (switch to another window to see it)'); } else devLog('Only works in the desktop app'); }],
   ['🔴 Test taskbar badge', () => { if (desk) { desk.setBadge(3, badgeImage(3)); devLog('Badge set to 3 for 5 seconds'); setTimeout(updateTitle, 5000); } else devLog('Only works in the desktop app'); }],
+  ['⬆️ Check for app updates', async () => {
+    if (!desk || !desk.autoUpdate) { await loadReleases(); devLog(`Newest app on GitHub: ${APP_VERSION}. ${desk ? 'Your app (' + desk.version + ") can't update itself — download the new one." : IS_APP ? "Your app (2.0.0) can't update itself." : 'You are in a browser — the website is always up to date.'}`); return; }
+    devLog('Checking GitHub for a newer app (you have ' + desk.version + ')...');
+    const st = await desk.checkForUpdate();
+    devLog(st.status === 'none' ? `You're up to date ✓ (newest is ${st.version || desk.version})` : st.status === 'error' ? 'Update check failed: ' + st.error : `Update ${st.version}: ${st.status} ${st.pct || 0}%`);
+  }],
   ['🧰 Open DevTools', () => { if (desk) { desk.openDevTools(); devLog('DevTools opened'); } else devLog('In a browser press F12 (or Ctrl+Shift+I)'); }],
   ['🧹 Clear drafts & cooldowns', () => { Object.keys(localStorage).filter(k => k.startsWith('fc2_game_cd_') || k === 'fc2_drafts').forEach(k => localStorage.removeItem(k)); drafts = {}; devLog('Cleared drafts and game cooldowns'); }],
-  ['✨ Show "What\'s new"', () => uiDialog({ title: "What's new in FruityChat 2.1 ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false })],
+  ['✨ Show "What\'s new"', () => uiDialog({ title: "What's new in FruityChat ✨", message: WHATS_NEW, okText: 'Cool!', showCancel: false })],
   ['🔄 Reload', () => location.reload()]
 ];
 $('devConsoleBtn').onclick = () => {
   const grid = $('devGrid'); grid.innerHTML = '';
   DEV_ACTIONS.forEach(([label, fn]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { try { fn(); } catch (e) { devLog('Error: ' + e.message); } }; grid.appendChild(b); });
   $('devLog').textContent = '';
-  devLog(`FruityChat web 2.1 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
+  devLog(`FruityChat web 2.2 · ${desk ? 'desktop app ' + desk.version : IS_APP ? 'desktop app 2.0.0' : 'browser'} · ${isConnected ? 'connected' : 'NOT connected'}`);
   $('devOverlay').style.display = 'flex';
 };
 $('closeDev').onclick = () => $('devOverlay').style.display = 'none';
@@ -3243,7 +3290,7 @@ if (profile) {
   $('setupWrap').style.display = 'none';
   enterChat();
   maybeShowWhatsNew();
-} else { localStorage.setItem('fc2_seen', '2.1'); openForm('setup'); }
+} else { localStorage.setItem('fc2_seen', '2.2'); openForm('setup'); }
 </script>
 </body>
 </html>
